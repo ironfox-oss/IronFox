@@ -188,20 +188,20 @@ readonly IRONFOX_JDK_17_SHA512SUM_OSX_ARM64='d84286e1711b6330d2d7e97230b99f4876b
 readonly IRONFOX_JDK_17_VERSION='17.0.21.1'
 
 # Node.js
-# Version: 26.13.1
+# Version: 26.14.0
 # https://nodejs.org/about/previous-releases
 # (Used by nvm)
-readonly IRONFOX_NODE_VERSION='26.13.1'
+readonly IRONFOX_NODE_VERSION='26.14.0'
 
 # npm
 # Version: 12.2.3
-# https://github.com/npm/cli
+# https://github.com/npm/cli/releases
 readonly IRONFOX_NPM_SHA512SUM='a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5'
 readonly IRONFOX_NPM_VERSION='12.2.3'
 
 # nvm
 # Version: v0.41.0
-# https://github.com/nvm-sh/nvm
+# https://github.com/nvm-sh/nvm/releases
 readonly IRONFOX_NVM_COMMIT='4e8758a801eea9479b32a904f31093e410ddaba4'
 readonly IRONFOX_NVM_SHA512SUM='d536f532d00097472fbfd26a197965b020ca7bc007b19d0f598e77555086c96d7a79c4ff9d1c0f0e349c98c2ac3675f266b3fb1aa91dd505527d913dfb14cc50'
 
