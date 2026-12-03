@@ -234,9 +234,9 @@ readonly IRONFOX_PYYAML_COMMIT='575f0e87bcc3b95f4df8da4aaddb0bef4e4553fc'
 readonly IRONFOX_PYYAML_SHA512SUM='f8216eca4b06582a9275746684e7d601c5ffd908ada4547dafca326d5b118842fab33463e14f357e4652e3d325f60f545d05669626e5e37078142eacb8ffa5a4'
 
 # Rust
-# Version: 1.100.0
+# Version: 1.100.1
 # https://releases.rs/
-readonly IRONFOX_RUST_VERSION='1.100.0'
+readonly IRONFOX_RUST_VERSION='1.100.1'
 
 # rustup
 # Version: 1.29.3
