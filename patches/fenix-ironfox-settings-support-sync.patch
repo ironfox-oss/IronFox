@@ -7,6 +7,28 @@ Provides support for a UI setting to enable/disable Firefox Sync.
 
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
+index e0188e39be..0c1d2e60e1 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
+@@ -1466,7 +1466,7 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
+                 view = view,
+             )
+ 
+-            recentSyncedTabFeature.set(
++            /* recentSyncedTabFeature.set(
+                 feature =
+                     RecentSyncedTabFeature(
+                         context = requireContext(),
+@@ -1479,7 +1479,7 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
+                     ),
+                 owner = viewLifecycleOwner,
+                 view = view,
+-            )
++            ) */
+         }
+     }
+ 
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt
 index 9a1ff6febcaf..15b713d555bf 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/SettingsFragment.kt
