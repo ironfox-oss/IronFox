@@ -1,2 +1,3 @@
-- Updated to Firefox [`161.0`](https://firefox.com/firefox/android/161.0/releasenotes/).
-- Updated UnifiedPush-AC to [`1.0.9`](https://gitlab.com/ironfox-oss/unifiedpush-ac/-/releases/1.0.9).
+- Updated to Firefox [`161.0.1`](https://firefox.com/firefox/android/161.0.1/releasenotes/).
+- Updated Rust to [`1.100.1`](https://releases.rs/docs/1.100.1/).
+- [Fixed a crash that occured for some Firefox Sync users when the `Continue` homepage section was enabled](https://codeberg.org/ironfox-oss/bugs/issues/470).
