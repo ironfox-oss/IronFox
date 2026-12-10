@@ -88,20 +88,20 @@ index f84cdf9796925..4b4424845434b 100644
      if (result < 0) {
        lazy.console.debug(`${this.identifier} no dump available`);
 diff --git a/services/settings/RemoteSettingsWorker.sys.mjs b/services/settings/RemoteSettingsWorker.sys.mjs
-index 57bfb3f3d544..874b35abff18 100644
+index 39d3f19a590e..2dd4c286eb69 100644
 --- a/services/settings/RemoteSettingsWorker.sys.mjs
 +++ b/services/settings/RemoteSettingsWorker.sys.mjs
-@@ -162,8 +162,8 @@ class Worker {
-     ]);
+@@ -134,8 +134,8 @@ class Worker {
+     return this._execute("canonicalStringify", [records, timestamp]);
    }
  
 -  async importJSONDump(bucket, collection) {
--    return this._execute("importJSONDump", [bucket, collection], {
+-    return this._execute("importJSONDump", [bucket, collection]);
 +  async importJSONDump(bucket, collection, allowedCollections, allowedCollectionsFromDump) {
-+    return this._execute("importJSONDump", [bucket, collection, allowedCollections, allowedCollectionsFromDump], {
-       mustComplete: true,
-     });
++    return this._execute("importJSONDump", [bucket, collection, allowedCollections, allowedCollectionsFromDump]);
    }
+ 
+   async checkFileHash(filepath, size, hash) {
 diff --git a/services/settings/SharedUtils.sys.mjs b/services/settings/SharedUtils.sys.mjs
 index e5b20d9b9dd6e..1f97726c31999 100644
 --- a/services/settings/SharedUtils.sys.mjs

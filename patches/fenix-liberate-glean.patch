@@ -260,10 +260,10 @@ index d1ea4e428233..a95f0e4d8642 100644
              }
          }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-index 1b30426f64..e2d512aec9 100644
+index a1b93d90cd9c..07ba2ea26204 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-@@ -93,7 +93,7 @@ import mozilla.components.support.utils.Browsers
+@@ -90,7 +90,7 @@ import mozilla.components.support.utils.Browsers
  import mozilla.components.support.utils.RunWhenReadyQueue
  import mozilla.components.support.utils.logElapsedTime
  import mozilla.components.support.webextensions.WebExtensionSupport
@@ -272,13 +272,14 @@ index 1b30426f64..e2d512aec9 100644
  import org.mozilla.fenix.GleanMetrics.Addons
  import org.mozilla.fenix.GleanMetrics.Addresses
  import org.mozilla.fenix.GleanMetrics.AndroidAutofill
-@@ -111,13 +111,13 @@ import org.mozilla.fenix.GleanMetrics.SearchDefaultEngine
+@@ -108,14 +108,14 @@ import org.mozilla.fenix.GleanMetrics.SearchDefaultEngine
  import org.mozilla.fenix.GleanMetrics.SearchDefaultEngineForPrivate
  import org.mozilla.fenix.GleanMetrics.TabStrip
  import org.mozilla.fenix.GleanMetrics.TermsOfUse
 -import org.mozilla.fenix.GleanMetrics.UserAiSummarize
 +import org.mozilla.fenix.GleanMetrics.UserAiSummarize */
  import org.mozilla.fenix.autofill.AutofillService
+ import org.mozilla.fenix.browser.browsingmode.BrowsingMode
  import org.mozilla.fenix.components.Components
  import org.mozilla.fenix.components.Core
  import org.mozilla.fenix.components.appstate.AppAction
@@ -288,7 +289,7 @@ index 1b30426f64..e2d512aec9 100644
  import org.mozilla.fenix.components.startMetricsIfEnabled
  import org.mozilla.fenix.experiments.maybeFetchExperiments
  import org.mozilla.fenix.ext.application
-@@ -224,7 +224,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -222,7 +222,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
          // [TIMER] Record the start of the [PerfStartup.applicationOnCreate] metric here. Do this
          // manually because Glean has not started initializing yet. Note that by this point the
          // content providers from Fenix and its libraries have run their initializers already.
@@ -297,7 +298,7 @@ index 1b30426f64..e2d512aec9 100644
  
          // Capture A-C logs to Android logcat. Note that gecko maybe directly post to logcat
          // regardless of what we do here.
-@@ -276,9 +276,9 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -274,9 +274,9 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
  
              // [TIMER] Record the end of the `PerfStartup.applicationOnCreate` metric. Note that
              // glean will queue this if the backend is still starting up.
@@ -309,7 +310,7 @@ index 1b30426f64..e2d512aec9 100644
          }
      }
  
-@@ -464,7 +464,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -466,7 +466,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
                  ),
              )
  
@@ -318,7 +319,7 @@ index 1b30426f64..e2d512aec9 100644
  
          CoroutineScope(IO).launch {
              components.useCases.wallpaperUseCases.fetchCurrentWallpaperUseCase.invoke()
-@@ -975,11 +975,11 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -985,11 +985,11 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
                  components.core.engine,
                  settings,
              ),
@@ -332,7 +333,7 @@ index 1b30426f64..e2d512aec9 100644
          with(Metrics) {
              // Set this early to guarantee it's in every ping from here on.
              distributionId.set(components.distributionIdManager.getDistributionId())
-@@ -1132,10 +1132,10 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -1143,10 +1143,10 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
              }
          }
  
@@ -345,7 +346,7 @@ index 1b30426f64..e2d512aec9 100644
          TermsOfUse.version.set(settings.termsOfUseAcceptedVersion.toLong())
          TermsOfUse.date.set(Date(settings.termsOfUseAcceptedTimeInMillis))
      }
-@@ -1297,7 +1297,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -1308,7 +1308,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
          CustomizeHome.pocket.set(settings.showPocketRecommendationsFeature)
          CustomizeHome.sponsoredPocket.set(settings.showPocketSponsoredStories)
          CustomizeHome.contile.set(settings.showContileFeature)
@@ -353,7 +354,7 @@ index 1b30426f64..e2d512aec9 100644
 +    } */
  
      override fun onConfigurationChanged(config: android.content.res.Configuration) {
-         // Workaround for androidx appcompat issue where follow system day/night mode config changes
+         if (isMainProcess()) {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 index f18cbc660d..c255ddf278 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
@@ -518,30 +519,30 @@ index f18cbc660d..c255ddf278 100644
          }
      }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
-index ffaf8374e719..4acd094709b0 100644
+index a1609d0ab643..4c87413a3b07 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
-@@ -46,15 +46,15 @@ import mozilla.components.service.fxa.sync.GlobalSyncableStoreProvider
+@@ -50,16 +50,16 @@ import mozilla.components.service.fxa.sync.GlobalSyncableStoreProvider
  import mozilla.components.service.sync.autofill.AutofillCreditCardsAddressesStorage
  import mozilla.components.service.sync.logins.SyncableLoginsStorage
  import mozilla.components.support.utils.RunWhenReadyQueue
 -import mozilla.telemetry.glean.private.NoExtras
-+// import mozilla.telemetry.glean.private.NoExtras
- import org.mozilla.fenix.Config
--import org.mozilla.fenix.GleanMetrics.ClientAssociation
-+/* import org.mozilla.fenix.GleanMetrics.ClientAssociation
++/* import mozilla.telemetry.glean.private.NoExtras
+ import org.mozilla.fenix.GleanMetrics.ClientAssociation
+ import org.mozilla.fenix.GleanMetrics.Onboarding
  import org.mozilla.fenix.GleanMetrics.Pings.fxAccounts
 -import org.mozilla.fenix.GleanMetrics.SyncAuth
 +import org.mozilla.fenix.GleanMetrics.SyncAuth */
  import org.mozilla.fenix.R
+ import org.mozilla.fenix.components.accounts.FenixFxAEntryPoint
  import org.mozilla.fenix.ext.components
  import org.mozilla.fenix.ext.maxActiveTime
 -import org.mozilla.fenix.ext.recordEventInNimbus
 +// import org.mozilla.fenix.ext.recordEventInNimbus
  import org.mozilla.fenix.perf.StrictModeManager
- import org.mozilla.fenix.perf.lazyMonitored
  import org.mozilla.fenix.sync.SyncedTabsIntegration
-@@ -271,10 +271,10 @@ internal class TelemetryMiddleware : Middleware<SyncState, SyncAction> {
+ import org.mozilla.fenix.utils.Settings
+@@ -302,10 +302,10 @@ internal class TelemetryMiddleware : Middleware<SyncState, SyncAction> {
          val prevState = store.state
          next(action)
          val accountUid = store.state.account?.uid
@@ -554,7 +555,7 @@ index ffaf8374e719..4acd094709b0 100644
      }
  }
  
-@@ -288,22 +288,22 @@ internal class TelemetryAccountObserver(
+@@ -319,22 +319,22 @@ internal class TelemetryAccountObserver(
          when (authType) {
              // User signed-in into an existing FxA account.
              AuthType.Signin -> {
@@ -583,15 +584,15 @@ index ffaf8374e719..4acd094709b0 100644
  
              // User signed-in into an FxA account shared from another locally installed app using the copy flow.
              AuthType.MigratedCopy,
-@@ -318,7 +318,7 @@ internal class TelemetryAccountObserver(
+@@ -349,7 +349,7 @@ internal class TelemetryAccountObserver(
      }
  
      override fun onLoggedOut() {
 -        SyncAuth.signOut.record(NoExtras())
-+//        SyncAuth.signOut.record(NoExtras())
++ //       SyncAuth.signOut.record(NoExtras())
          settings.signedInFxaAccount = false
      }
- }
+ 
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/gleandebugtools/GleanDebugToolsFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/gleandebugtools/GleanDebugToolsFragment.kt
 index 2ff41c7be5f3..c519a91e462c 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/gleandebugtools/GleanDebugToolsFragment.kt

@@ -6,10 +6,10 @@ Subject: [PATCH] Gecko - Prevent extensions from changing browser settings
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/toolkit/components/extensions/parent/ext-browserSettings.js b/toolkit/components/extensions/parent/ext-browserSettings.js
-index 51dbf35890564..389071b71ac1e 100644
+index d0ada2415ea9..10a85909fd1f 100644
 --- a/toolkit/components/extensions/parent/ext-browserSettings.js
 +++ b/toolkit/components/extensions/parent/ext-browserSettings.js
-@@ -25,6 +25,7 @@ const PERM_DENY_ACTION = Services.perms.DENY_ACTION;
+@@ -23,6 +23,7 @@ const PERM_DENY_ACTION = Services.perms.DENY_ACTION;
  ExtensionPreferencesManager.addSetting("allowPopupsForUserEvents", {
    permission: "browserSettings",
    prefNames: ["dom.popup_allowed_events"],
@@ -17,7 +17,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      let returnObj = {};
-@@ -41,6 +42,7 @@ ExtensionPreferencesManager.addSetting("allowPopupsForUserEvents", {
+@@ -39,6 +40,7 @@ ExtensionPreferencesManager.addSetting("allowPopupsForUserEvents", {
  ExtensionPreferencesManager.addSetting("cacheEnabled", {
    permission: "browserSettings",
    prefNames: ["browser.cache.disk.enable", "browser.cache.memory.enable"],
@@ -25,7 +25,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      let returnObj = {};
-@@ -61,6 +63,7 @@ ExtensionPreferencesManager.addSetting("cacheEnabled", {
+@@ -59,6 +61,7 @@ ExtensionPreferencesManager.addSetting("cacheEnabled", {
  ExtensionPreferencesManager.addSetting("closeTabsByDoubleClick", {
    permission: "browserSettings",
    prefNames: ["browser.tabs.closeTabByDblclick"],
@@ -33,7 +33,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -82,6 +85,7 @@ ExtensionPreferencesManager.addSetting("closeTabsByDoubleClick", {
+@@ -80,6 +83,7 @@ ExtensionPreferencesManager.addSetting("closeTabsByDoubleClick", {
  ExtensionPreferencesManager.addSetting("colorManagement.mode", {
    permission: "browserSettings",
    prefNames: ["gfx.color_management.mode"],
@@ -41,7 +41,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      switch (value) {
-@@ -109,6 +113,7 @@ ExtensionPreferencesManager.addSetting("colorManagement.mode", {
+@@ -107,6 +111,7 @@ ExtensionPreferencesManager.addSetting("colorManagement.mode", {
  ExtensionPreferencesManager.addSetting("colorManagement.useNativeSRGB", {
    permission: "browserSettings",
    prefNames: ["gfx.color_management.native_srgb"],
@@ -49,7 +49,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -124,6 +129,7 @@ ExtensionPreferencesManager.addSetting(
+@@ -122,6 +127,7 @@ ExtensionPreferencesManager.addSetting(
    {
      permission: "browserSettings",
      prefNames: ["gfx.webrender.compositor"],
@@ -57,7 +57,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
      setCallback(value) {
        return { [this.prefNames[0]]: value };
-@@ -138,6 +144,7 @@ ExtensionPreferencesManager.addSetting(
+@@ -136,6 +142,7 @@ ExtensionPreferencesManager.addSetting(
  ExtensionPreferencesManager.addSetting("contextMenuShowEvent", {
    permission: "browserSettings",
    prefNames: ["ui.context_menus.after_mouseup"],
@@ -65,7 +65,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value === "mouseup" };
-@@ -158,6 +165,7 @@ ExtensionPreferencesManager.addSetting("contextMenuShowEvent", {
+@@ -156,6 +163,7 @@ ExtensionPreferencesManager.addSetting("contextMenuShowEvent", {
  ExtensionPreferencesManager.addSetting("imageAnimationBehavior", {
    permission: "browserSettings",
    prefNames: ["image.animation_mode"],
@@ -73,7 +73,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -174,6 +182,7 @@ ExtensionPreferencesManager.addSetting("newTabPosition", {
+@@ -172,6 +180,7 @@ ExtensionPreferencesManager.addSetting("newTabPosition", {
      "browser.tabs.insertRelatedAfterCurrent",
      "browser.tabs.insertAfterCurrent",
    ],
@@ -81,15 +81,15 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return {
-@@ -196,6 +205,7 @@ ExtensionPreferencesManager.addSetting("newTabPosition", {
+@@ -194,6 +203,7 @@ ExtensionPreferencesManager.addSetting("newTabPosition", {
  ExtensionPreferencesManager.addSetting("openBookmarksInNewTabs", {
    permission: "browserSettings",
-   prefNames: ["browser.tabs.loadBookmarksInTabs"],
+   prefNames: ["browser.tabs.loadUILinkInTab"],
 +  readOnly: true,
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -209,6 +219,7 @@ ExtensionPreferencesManager.addSetting("openBookmarksInNewTabs", {
+@@ -207,6 +217,7 @@ ExtensionPreferencesManager.addSetting("openBookmarksInNewTabs", {
  ExtensionPreferencesManager.addSetting("openSearchResultsInNewTabs", {
    permission: "browserSettings",
    prefNames: ["browser.search.openintab"],
@@ -97,7 +97,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -222,6 +233,7 @@ ExtensionPreferencesManager.addSetting("openSearchResultsInNewTabs", {
+@@ -220,6 +231,7 @@ ExtensionPreferencesManager.addSetting("openSearchResultsInNewTabs", {
  ExtensionPreferencesManager.addSetting("openUrlbarResultsInNewTabs", {
    permission: "browserSettings",
    prefNames: ["browser.urlbar.openintab"],
@@ -105,7 +105,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -235,6 +247,7 @@ ExtensionPreferencesManager.addSetting("openUrlbarResultsInNewTabs", {
+@@ -233,6 +245,7 @@ ExtensionPreferencesManager.addSetting("openUrlbarResultsInNewTabs", {
  ExtensionPreferencesManager.addSetting("webNotificationsDisabled", {
    permission: "browserSettings",
    prefNames: ["permissions.default.desktop-notification"],
@@ -113,7 +113,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value ? PERM_DENY_ACTION : undefined };
-@@ -252,6 +265,7 @@ ExtensionPreferencesManager.addSetting("webNotificationsDisabled", {
+@@ -250,6 +263,7 @@ ExtensionPreferencesManager.addSetting("webNotificationsDisabled", {
  ExtensionPreferencesManager.addSetting("overrideDocumentColors", {
    permission: "browserSettings",
    prefNames: ["browser.display.document_color_use"],
@@ -121,7 +121,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -273,6 +287,7 @@ ExtensionPreferencesManager.addSetting("overrideDocumentColors", {
+@@ -271,6 +285,7 @@ ExtensionPreferencesManager.addSetting("overrideDocumentColors", {
  ExtensionPreferencesManager.addSetting("overrideContentColorScheme", {
    permission: "browserSettings",
    prefNames: ["layout.css.prefers-color-scheme.content-override"],
@@ -129,7 +129,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -296,6 +311,7 @@ ExtensionPreferencesManager.addSetting("overrideContentColorScheme", {
+@@ -294,6 +309,7 @@ ExtensionPreferencesManager.addSetting("overrideContentColorScheme", {
  ExtensionPreferencesManager.addSetting("useDocumentFonts", {
    permission: "browserSettings",
    prefNames: ["browser.display.use_document_fonts"],
@@ -137,7 +137,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -311,6 +327,7 @@ ExtensionPreferencesManager.addSetting("useDocumentFonts", {
+@@ -309,6 +325,7 @@ ExtensionPreferencesManager.addSetting("useDocumentFonts", {
  ExtensionPreferencesManager.addSetting("zoomFullPage", {
    permission: "browserSettings",
    prefNames: ["browser.zoom.full"],
@@ -145,7 +145,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -324,6 +341,7 @@ ExtensionPreferencesManager.addSetting("zoomFullPage", {
+@@ -322,6 +339,7 @@ ExtensionPreferencesManager.addSetting("zoomFullPage", {
  ExtensionPreferencesManager.addSetting("zoomSiteSpecific", {
    permission: "browserSettings",
    prefNames: ["browser.zoom.siteSpecific"],
@@ -153,7 +153,7 @@ index 51dbf35890564..389071b71ac1e 100644
  
    setCallback(value) {
      return { [this.prefNames[0]]: value };
-@@ -337,6 +355,7 @@ ExtensionPreferencesManager.addSetting("zoomSiteSpecific", {
+@@ -335,6 +353,7 @@ ExtensionPreferencesManager.addSetting("zoomSiteSpecific", {
  ExtensionPreferencesManager.addSetting("verticalTabs", {
    permission: "browserSettings",
    prefNames: ["sidebar.verticalTabs"],

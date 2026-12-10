@@ -8,7 +8,7 @@ Adds minor tweaks to the browser's user interface.
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
-index 13c2c6cb51..a2d7cad7f3 100644
+index 8e4d7330c51e..9a11b32b4ba5 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
 @@ -54,6 +54,7 @@ private const val AVATAR_SIZE_DP = 24
@@ -19,28 +19,31 @@ index 13c2c6cb51..a2d7cad7f3 100644
      private val syncStore: SyncStore,
      private val httpClient: Client,
      context: Context,
-@@ -70,17 +71,21 @@ class MozillaAccountMenuItemProvider(
+@@ -70,14 +71,16 @@ class MozillaAccountMenuItemProvider(
              ?.let(::MenuItemIconDrawable)
              ?: MenuItemIconRes(iconsR.drawable.mozac_ic_avatar_warning_circle_fill_multicolor_24)
      private val mutableItems: MutableStateFlow<List<MenuItem>>? =
--        if (target == MenuTarget.CustomizeMenu) {
-+        if (!isEnabled || target == MenuTarget.CustomizeMenu) {
+-        if (target == MenuTarget.CustomizeMenu || target == MenuTarget.Preview) {
++        if (!isEnabled || target == MenuTarget.CustomizeMenu || target == MenuTarget.Preview) {
              null
          } else {
              MutableStateFlow(listOf(syncStore.state.toMenuItem()))
          }
  
      override val itemsFlow: StateFlow<List<MenuItem>> =
--        mutableItems?.asStateFlow() ?: MutableStateFlow(listOf(DEFAULT_MENU_ITEM)).asStateFlow()
+-        if (target == MenuTarget.CustomizeMenu) {
 +        if (!isEnabled) {
 +            MutableStateFlow(listOfNotNull(null)).asStateFlow()
-+        } else {
-+            mutableItems?.asStateFlow() ?: MutableStateFlow(listOf(DEFAULT_MENU_ITEM)).asStateFlow()
-+        }
++        } else if (target == MenuTarget.CustomizeMenu) {
+             MutableStateFlow(listOf(DEFAULT_MENU_ITEM)).asStateFlow()
+         } else if (target == MenuTarget.Preview) {
+             MutableStateFlow(
+@@ -97,7 +100,7 @@ class MozillaAccountMenuItemProvider(
+         }
  
      init {
--        if (target != MenuTarget.CustomizeMenu) {
-+        if (isEnabled && target != MenuTarget.CustomizeMenu) {
+-        if (target != MenuTarget.CustomizeMenu && target != MenuTarget.Preview) {
++        if (isEnabled && target != MenuTarget.CustomizeMenu && target != MenuTarget.Preview) {
              scope.launch {
                  syncStore.stateFlow
                      .distinctUntilChangedBy { it.account to it.accountState }
@@ -95,138 +98,6 @@ index 7428761e78f6..5b2e4fd76216 100644
                      deleteBrowsingDataController = { deleteBrowsingDataController },
                      quitApplicationDelegate = quitApplicationDelegate,
                      applicationScope = applicationScope,
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-index aec18f553f7e..02f9c913879a 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MainMenu.kt
-@@ -150,6 +150,7 @@ fun MainMenu(
-     showIPProtection: Boolean,
-     showPasswords: Boolean,
-     ipProtectionMenuState: IPProtectionMenuState,
-+    isFxaSignedIn: Boolean,
-     onMoreMenuClick: () -> Unit,
-     onCustomizeReaderViewMenuClick: () -> Unit,
-     onMozillaAccountButtonClick: () -> Unit,
-@@ -317,11 +318,13 @@ fun MainMenu(
-         )
- 
-         MenuGroup {
--            MozillaAccountMenuItem(
--                account = account,
--                accountState = accountState,
--                onClick = onMozillaAccountButtonClick,
--            )
-+            if (isFxaSignedIn) {
-+                MozillaAccountMenuItem(
-+                    account = account,
-+                    accountState = accountState,
-+                    onClick = onMozillaAccountButtonClick,
-+                )
-+            }
- 
-             if (accessPoint == MenuAccessPoint.Home) {
-                 MenuItem(
-@@ -745,6 +748,7 @@ private fun MenuDialogPreview(@PreviewParameter(PreviewThemeProvider::class) the
-                 showIPProtection = true,
-                 showPasswords = true,
-                 ipProtectionMenuState = IPProtectionMenuState(),
-+                isFxaSignedIn = false,
-                 onMoreMenuClick = {},
-                 onCustomizeReaderViewMenuClick = {},
-                 onMozillaAccountButtonClick = {},
-@@ -808,6 +812,7 @@ private fun MenuDialogPrivatePreview(
-                 showBanner = true,
-                 isDownloadHighlighted = true,
-                 webExtensionMenuCount = 0,
-+                isFxaSignedIn = false,
-                 onMoreMenuClick = {},
-                 onCustomizeReaderViewMenuClick = {},
-                 onMozillaAccountButtonClick = {},
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-index bafe4f957dfe..2a73dc0f856f 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-@@ -39,6 +39,7 @@ internal fun MoreSettingsSubmenu(
-     showShortcuts: Boolean,
-     showSaveToCollection: Boolean,
-     isAndroidAutomotiveAvailable: Boolean,
-+    isPrintDisabled: Boolean,
-     summarizationMenuState: SummarizationMenuState,
-     isPrivate: Boolean,
-     onWebCompatReporterClick: () -> Unit,
-@@ -93,6 +94,7 @@ internal fun MoreSettingsSubmenu(
-         SaveAsPdfMenuItem(onSaveAsPDFMenuClick = onSaveAsPDFMenuClick)
-         PrintMenuItem(
-             isAndroidAutomotiveAvailable = isAndroidAutomotiveAvailable,
-+            isPrintDisabled = isPrintDisabled,
-             onPrintMenuClick = onPrintMenuClick,
-         )
-     }
-@@ -214,9 +216,10 @@ private fun SaveAsPdfMenuItem(onSaveAsPDFMenuClick: () -> Unit) {
- @Composable
- private fun PrintMenuItem(
-     isAndroidAutomotiveAvailable: Boolean,
-+    isPrintDisabled: Boolean,
-     onPrintMenuClick: () -> Unit,
- ) {
--    if (!isAndroidAutomotiveAvailable) {
-+    if (!isPrintDisabled && !isAndroidAutomotiveAvailable) {
-         MenuItem(
-             label = stringResource(id = R.string.browser_menu_print_2),
-             beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_print_24),
-@@ -283,6 +286,7 @@ private fun MoreSettingsSubmenuPreview(@PreviewParameter(PreviewThemeProvider::c
-                     showShortcuts = true,
-                     showSaveToCollection = true,
-                     isAndroidAutomotiveAvailable = false,
-+                    isPrintDisabled = false,
-                     summarizationMenuState =
-                         SummarizationMenuState.Default.copy(
-                             visible = true,
-@@ -336,6 +340,7 @@ private fun MoreSettingsSubmenuDisabledOpenPreview(@PreviewParameter(PreviewThem
-                     showShortcuts = true,
-                     showSaveToCollection = true,
-                     isAndroidAutomotiveAvailable = false,
-+                    isPrintDisabled = false,
-                     summarizationMenuState = SummarizationMenuState.Default,
-                     isPrivate = false,
-                     onWebCompatReporterClick = {},
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/MenuDialogFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/MenuDialogFragment.kt
-index 73ad76287577..6984592ee0ba 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/MenuDialogFragment.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/MenuDialogFragment.kt
-@@ -532,7 +532,7 @@ class MenuDialogFragment : BottomSheetDialogFragment() {
-                                 accessPoint = args.accesspoint,
-                                 account = account,
-                                 accountState = accountState,
--                                showQuitMenu = settings.shouldDeleteBrowsingDataOnQuit,
-+                                showQuitMenu = true,
-                                 isBottomToolbar = settings.shouldUseBottomToolbar,
-                                 isExpandedToolbarEnabled = settings.shouldUseExpandedToolbar,
-                                 isSiteLoading = isSiteLoading,
-@@ -552,9 +552,10 @@ class MenuDialogFragment : BottomSheetDialogFragment() {
-                                 showBanner = shouldShowMenuBanner && !defaultBrowser,
-                                 isDownloadHighlighted = isDownloadHighlighted,
-                                 webExtensionMenuCount = webExtensionsCount,
-+                                isFxaSignedIn = settings.ironfox.fxaEnabled && settings.signedInFxaAccount,
-                                 isAllWebExtensionsDisabled = isAllWebExtensionsDisabled,
-                                 showIPProtection = components.ipProtection.store.state.isEligible,
--                                showPasswords = settings.isAutofillSupported,
-+                                showPasswords = settings.isAutofillSupported && settings.shouldPromptToSaveLogins,
-                                 ipProtectionMenuState = ipProtectionMenuState,
-                                 onMozillaAccountButtonClick = {
-                                     menuStore.dispatch(
-@@ -663,9 +664,10 @@ class MenuDialogFragment : BottomSheetDialogFragment() {
-                                         externalAppName = appLinksRedirect?.appName ?: "",
-                                         isOpenInAppMenuHighlighted = isOpenInAppMenuHighlighted,
-                                         translationInfo = translationInfo,
--                                        showShortcuts = settings.showTopSitesFeature,
-+                                        showShortcuts = settings.showTopSitesFeature && !settings.ironfox.alwaysUsePrivateBrowsing,
-                                         showSaveToCollection = settings.collections,
-                                         isAndroidAutomotiveAvailable = context.isAndroidAutomotiveAvailable(),
-+                                        isPrintDisabled = !settings.ironfox.printEnabled,
-                                         summarizationMenuState = summarizationMenuState,
-                                         onWebCompatReporterClick = {
-                                             menuStore.dispatch(MenuAction.Navigate.WebCompatReporter)
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/print/PrintMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/print/PrintMenuItemProvider.kt
 index 28b0bb78fc..44296f4cef 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/print/PrintMenuItemProvider.kt
@@ -249,10 +120,10 @@ index 28b0bb78fc..44296f4cef 100644
                      } else {
                          DEFAULT_MENU_ITEM.copy(onClickEvent = MenuAction.PrintRequested)
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/QuitMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/QuitMenuItemProvider.kt
-index a195586f8c..b561ba903b 100644
+index 8d1921d71e77b..bd1fdf72089fb 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/QuitMenuItemProvider.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/QuitMenuItemProvider.kt
-@@ -39,6 +39,7 @@ import org.mozilla.fenix.components.menu.store.MenuAction
+@@ -39,13 +39,14 @@ import org.mozilla.fenix.components.menu.store.MenuAction
  class QuitMenuItemProvider(
      appName: String,
      deletesBrowsingDataOnQuit: Boolean,
@@ -260,15 +131,14 @@ index a195586f8c..b561ba903b 100644
      private val deleteBrowsingDataController: () -> DeleteBrowsingDataController,
      private val quitApplicationDelegate: () -> Unit,
      private val applicationScope: CoroutineScope,
-@@ -50,7 +51,7 @@ class QuitMenuItemProvider(
-         } else {
+     private val target: MenuTarget,
+ ) : MenuItemProvider {
+     override val itemsFlow: StateFlow<List<MenuItem>> =
+-        if (deletesBrowsingDataOnQuit) {
++        if (isEnabled || deletesBrowsingDataOnQuit) {
              MutableStateFlow(
-                 listOfNotNull(
--                    when (deletesBrowsingDataOnQuit) {
-+                    when (isEnabled) {
-                         true -> defaultMenuItem(appName).copy(onClickEvent = MenuAction.DeleteBrowsingDataAndQuit)
- 
-                         else -> null
+                 listOf(
+                     when (target) {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/PasswordsMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/PasswordsMenuItemProvider.kt
 index 19448151bf..7ea391eeac 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/PasswordsMenuItemProvider.kt

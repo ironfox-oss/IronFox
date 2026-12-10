@@ -391,6 +391,9 @@ function prepare_as() {
   # Ensure we have `IRONFOX_ANDROID_MIN_SDK`
   verify_env "${IRONFOX_ANDROID_MIN_SDK}" 'IRONFOX_ANDROID_MIN_SDK' || return 1
 
+  # Ensure we have `IRONFOX_ANDROID_SDK_BUILD_TOOLS_REVISION`
+  verify_env "${IRONFOX_ANDROID_SDK_BUILD_TOOLS_REVISION}" 'IRONFOX_ANDROID_SDK_BUILD_TOOLS_REVISION' || return 1
+
   # Ensure we have `IRONFOX_ANDROID_TARGET_SDK`
   verify_env "${IRONFOX_ANDROID_TARGET_SDK}" 'IRONFOX_ANDROID_TARGET_SDK' || return 1
 
@@ -971,10 +974,6 @@ function prepare_firefox() {
   "${IRONFOX_SED}" -i 's|crash-reports-ondemand||g' "${IRONFOX_GECKO}/toolkit/components/crashes/RemoteSettingsCrashPull.sys.mjs" || return 1
   "${IRONFOX_SED}" -i -e 's/REMOTE_SETTINGS_CRASH_COLLECTION = ".*"/REMOTE_SETTINGS_CRASH_COLLECTION = ""/g' "${IRONFOX_GECKO}/toolkit/components/crashes/RemoteSettingsCrashPull.sys.mjs" || return 1
 
-  # No-op Normandy (Experimentation)
-  "${IRONFOX_SED}" -i -e 's/REMOTE_SETTINGS_COLLECTION = ".*"/REMOTE_SETTINGS_COLLECTION = ""/g' "${IRONFOX_GECKO}/toolkit/components/normandy/lib/RecipeRunner.sys.mjs" || return 1
-  "${IRONFOX_SED}" -i 's|normandy-recipes-capabilities||g' "${IRONFOX_GECKO}/toolkit/components/normandy/lib/RecipeRunner.sys.mjs" || return 1
-
   # No-op Nimbus (Experimentation) (Gecko)
   ## (Primarily for defense in depth)
   "${IRONFOX_SED}" -i -e 's/COLLECTION_ID_FALLBACK = ".*"/COLLECTION_ID_FALLBACK = ""/g' "${IRONFOX_GECKO}/toolkit/components/nimbus/ExperimentAPI.sys.mjs" || return 1
@@ -1030,8 +1029,8 @@ function prepare_firefox() {
   # Remove Glean
   deglean_firefox || return 1
 
-  "${IRONFOX_SED}" -i 's/8b28662ab15031496b495fa701f211aa336c119b99c25b522be6f396a1231891/c78330d24c41b1c23cf161cf8f32a2d7c0879989e2a11938f6c276791def98f4/g' "${IRONFOX_GECKO}/third_party/rust/glean-core/.cargo-checksum.json" || return 1
-  "${IRONFOX_SED}" -i 's/e2bc0630d2a94105a5211a3595a824f52f9031ef515080013700849887150230/0512f189d8c22c1963892f3ce5fddc0fd870e4dca05a36fde735b996e237a7f2/g' "${IRONFOX_GECKO}/third_party/rust/glean-core/.cargo-checksum.json" || return 1
+  "${IRONFOX_SED}" -i 's/017b37be9f14f7343231ed59981251e01c73daa1711e7083037f48b780b26c58/fa3429fb01d60dcc84cd0241cfb69e624a3f0abf67e30899f8274d89041cde3f/g' "${IRONFOX_GECKO}/third_party/rust/glean-core/.cargo-checksum.json" || return 1
+  "${IRONFOX_SED}" -i 's/521584af38784f8d65f677b37d668258135080c329ca998c58e9f8aaf2810241/88c6032eea38d70776140097fbb1fb78a8767b6a1d7fbdb1f3688d694179e0c3/g' "${IRONFOX_GECKO}/third_party/rust/glean-core/.cargo-checksum.json" || return 1
 
   ## We also need to de-glean Android Components here, as not doing so appears to cause build failures for ex. GeckoView
   deglean_ac || return 1

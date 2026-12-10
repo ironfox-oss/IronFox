@@ -1,12 +1,12 @@
 diff --git a/build.gradle b/build.gradle
-index fa83f3505..e1216556f 100644
+index 205485ed..780a80ac 100644
 --- a/build.gradle
 +++ b/build.gradle
 @@ -8,10 +8,11 @@
  
  buildscript {
      ext.build = [
--        ndkVersion: "29.0.14206865", // Keep it in sync in TC Dockerfile.
+-        ndkVersion: "30.0.16248370", // Keep it in sync in TC Dockerfile.
 -        compileSdkVersion: 36,
 -        targetSdkVersion: 36,
 -        minSdkVersion: 26,

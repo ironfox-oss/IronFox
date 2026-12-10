@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: celenity <celenity@celenity.dev>
+Date: Thu, 10 Dec 2026 04:14:07 +0000
+Subject: [PATCH] Fenix - Hide frecent top sites
+
+Prevents random recently visited websites from being automatically pinned to the browser homepage.
+
+Signed-off-by: celenity <celenity@celenity.dev>
+---
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
+index 91f6db262f..5935c0d5e4 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
+@@ -36,10 +36,10 @@ internal fun getTopSitesConfig(
+         val limit = if (settings.suppressSponsoredTopSitesEnabled) 0 else TOP_SITES_PROVIDER_LIMIT
+         TopSitesConfig(
+             targetSitesCount = settings.topSitesMaxLimit,
+-            frecencyConfig =
+-                TopSitesFrecencyConfig(frecencyTresholdOption = FrecencyThresholdOption.SKIP_ONE_TIME_PAGES) {
++            frecencyConfig = null,
++/*                TopSitesFrecencyConfig(frecencyTresholdOption = FrecencyThresholdOption.SKIP_ONE_TIME_PAGES) {
+                     !it.url.toUri().containsQueryParameters(settings.frecencyFilterQuery)
+-                },
++                }, */
+             providerConfig =
+                 TopSitesProviderConfig(
+                     showProviderTopSites = settings.showContileFeature,
+-- 

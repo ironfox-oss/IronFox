@@ -1,11 +1,11 @@
 diff --git a/mobile/android/android-components/.config.yml b/mobile/android/android-components/.config.yml
-index 3a8059cbcc30..70732d129360 100644
+index aba9c4dee5..730aa9753a 100644
 --- a/mobile/android/android-components/.config.yml
 +++ b/mobile/android/android-components/.config.yml
-@@ -3,7 +3,7 @@ componentsGroupId: "org.mozilla.components"
+@@ -2,7 +2,7 @@
+ componentsGroupId: "org.mozilla.components"
  
  # Synchronized build configuration for all modules
- jvmTargetCompatibility: 17
 -compileSdkMajorVersion: 37
 -compileSdkMinorVersion: 2
 -minSdkVersion: 26

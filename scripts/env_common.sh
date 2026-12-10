@@ -553,6 +553,17 @@ if [[ -z "${IRONFOX_CMP+x}" ]] || [[ "${IRONFOX_CMP}" == "" ]] || [[ "${IRONFOX_
 fi
 readonly IRONFOX_CMP
 
+# comm
+if [[ "${IRONFOX_OS}" == 'osx' ]]; then
+  readonly IRONFOX_COMM_DEFAULT='/usr/bin/comm'
+else
+  readonly IRONFOX_COMM_DEFAULT='/bin/comm'
+fi
+if [[ -z "${IRONFOX_COMM+x}" ]] || [[ "${IRONFOX_COMM}" == "" ]] || [[ "${IRONFOX_COMM}" == "null" ]]; then
+  IRONFOX_COMM="${IRONFOX_COMM_DEFAULT}"
+fi
+readonly IRONFOX_COMM
+
 # cp
 readonly IRONFOX_CP_DEFAULT='/bin/cp'
 if [[ -z "${IRONFOX_CP+x}" ]] || [[ "${IRONFOX_CP}" == "" ]] || [[ "${IRONFOX_CP}" == "null" ]]; then

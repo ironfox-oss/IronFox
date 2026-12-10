@@ -33,33 +33,18 @@ index ad28bfb8c8ff..a97427c7925c 100644
      implementation project(':components:feature-webnotifications')
      implementation project(':components:service-digitalassetlinks')
      implementation project(':components:service-firefox-accounts')
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-index ed56bde6116b..cfb05bdd8c01 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MoreSettingsSubmenu.kt
-@@ -68,10 +68,10 @@ internal fun MoreSettingsSubmenu(
-             isPrivate = isPrivate,
-             onMoveToNonPrivateTabMenuClick = onMoveToNonPrivateTabMenuClick,
-         )
--        WebCompatReporterMenuItem(
-+/*        WebCompatReporterMenuItem(
-             isWebCompatEnabled = isWebCompatEnabled,
-             onWebCompatReporterClick = onWebCompatReporterClick,
--        )
-+        ) */
-         ShortcutsSection(
-             showShortcuts = showShortcuts,
-             isPinned = isPinned,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/webcompat/ReportBrokenSiteMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/webcompat/ReportBrokenSiteMenuItemProvider.kt
-index fea513d5a48a..26f1e3dec993 100644
+index 8962c4204b8b..c23a9897d414 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/webcompat/ReportBrokenSiteMenuItemProvider.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/webcompat/ReportBrokenSiteMenuItemProvider.kt
-@@ -58,17 +58,7 @@ class ReportBrokenSiteMenuItemProvider(
+@@ -58,19 +58,7 @@ class ReportBrokenSiteMenuItemProvider(
      private val scope: CoroutineScope,
  ) : MenuItemProvider {
      override val itemsFlow: StateFlow<List<MenuItem>> =
 -        if (target == MenuTarget.CustomizeMenu) {
 -            MutableStateFlow(listOf(DEFAULT_MENU_ITEM))
+-        } else if (target == MenuTarget.Preview) {
+-            MutableStateFlow(listOf(DEFAULT_MENU_ITEM.copy(onClickEvent = MenuAction.Navigate.WebCompatReporter)))
 -        } else {
 -            browserStore.stateFlow
 -                .map { state -> listOfNotNull(target.browserSessionFrom(state).reportBrokenSiteItem()) }
@@ -71,6 +56,6 @@ index fea513d5a48a..26f1e3dec993 100644
 -        }
 +        MutableStateFlow(listOfNotNull(null))
  
-     override fun handles(event: MenuEvent) = event == MenuAction.Navigate.WebCompatReporter
- 
+     override fun handles(event: MenuEvent) =
+         target != MenuTarget.Preview && (event == MenuAction.Navigate.WebCompatReporter)
 -- 

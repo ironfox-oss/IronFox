@@ -8,7 +8,7 @@ Removes the Nimbus library/service.
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/mobile/android/android-components/components/browser/engine-gecko/build.gradle b/mobile/android/android-components/components/browser/engine-gecko/build.gradle
-index d8dfbe90bb..80283e173e 100644
+index 78abb4823cae..1fc127583e67 100644
 --- a/mobile/android/android-components/components/browser/engine-gecko/build.gradle
 +++ b/mobile/android/android-components/components/browser/engine-gecko/build.gradle
 @@ -17,7 +17,7 @@ buildscript {
@@ -32,7 +32,7 @@ index d8dfbe90bb..80283e173e 100644
      implementation project(':components:support-ktx')
      implementation project(':components:support-utils')
  
-@@ -87,7 +87,7 @@ ext {
+@@ -87,10 +87,10 @@ ext {
  apply plugin: "org.mozilla.telemetry.glean-gradle-plugin"
  apply from: '../../../common-config.gradle'
  apply from: '../../../publish.gradle'
@@ -40,11 +40,6 @@ index d8dfbe90bb..80283e173e 100644
 +/* nimbus {
      // The path to the Nimbus feature manifest file
      manifestFile = "geckoview.fml.yaml"
- 
-@@ -101,7 +101,7 @@ nimbus {
-     // *NOTE*: This example will not work for all projects, but should work for Fenix, Focus, and Android Components
-     applicationServicesDir = gradle.hasProperty('localProperties.autoPublish.application-services.dir')
-             ? gradle.getProperty('localProperties.autoPublish.application-services.dir') : null
 -}
 +} */
  ext.configurePublish(config.componentsGroupId, project.name, project.ext.description)

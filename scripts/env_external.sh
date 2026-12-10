@@ -594,5 +594,5 @@ export IRONFOX_SB_GAPI_KEY_FILE
 export IRONFOX_SIGN
 export IRONFOX_WASI
 
-# These are exported for microG
+# This is exported for Application Services + microG
 export IRONFOX_ANDROID_SDK_BUILD_TOOLS_REVISION

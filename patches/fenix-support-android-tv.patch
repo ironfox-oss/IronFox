@@ -159,18 +159,18 @@ index 998824ba25f8..87c42c0b8eb8 100644
                  promptToSetAsDefaultBrowser()
              },
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-index 8e36d42a548f2..3ba6e77df841b 100644
+index 53f12449d7a1..f694a978013b 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-@@ -62,6 +62,7 @@ import org.mozilla.fenix.onboarding.store.OnboardingAction.OnboardingToolbarActi
- import org.mozilla.fenix.onboarding.store.OnboardingStore
+@@ -57,6 +57,7 @@ import org.mozilla.fenix.R
+ import org.mozilla.fenix.components.components
+ import org.mozilla.fenix.nimbus.FxNimbus
  import org.mozilla.fenix.theme.FirefoxTheme
- import org.mozilla.fenix.utils.isLargeScreenSize
 +import org.ironfoxoss.core.IFDeviceUtils
  
- /** The small device max height. The value comes from [org.mozilla.fenix.ext.isTallWindow]. */
- private val SMALL_SCREEN_MAX_HEIGHT = 570.dp
-@@ -98,6 +99,7 @@ private val SMALL_SCREEN_MAX_HEIGHT = 570.dp
+ private val logger = Logger("OnboardingScreen")
+ 
+@@ -89,6 +90,7 @@ private val logger = Logger("OnboardingScreen")
  fun OnboardingScreen(
      pagesToDisplay: MutableList<OnboardingPageUiData>,
      initialPageIndex: Int,
@@ -178,23 +178,32 @@ index 8e36d42a548f2..3ba6e77df841b 100644
      onMakeFirefoxDefaultClick: () -> Unit,
      onSkipDefaultClick: () -> Unit,
      onSignInButtonClick: () -> Unit,
-@@ -187,6 +189,7 @@ fun OnboardingScreen(
-     OnboardingContent(
-         pagesToDisplay = pagesToDisplay,
+@@ -155,6 +157,7 @@ fun OnboardingScreen(
+         isSignedIn = isSignedIn,
+         isSetToDefault = isSetToDefault,
          pagerState = pagerState,
 +        isTV = isTV,
-         onMakeFirefoxDefaultClick = {
-             setToDefaultClick(
-                 isSetToDefault = isSetToDefault,
-@@ -353,6 +356,7 @@ private fun scrollToNextCardFromSetToDefault(
- private fun OnboardingContent(
+         pagesToDisplay = pagesToDisplay,
+         scrollToNextPageOrDismiss = scrollToNextPageOrDismiss,
+     )
+@@ -345,6 +348,7 @@ private fun scrollToNextCardFromSetToDefault(
+ internal fun OnboardingContent(
      pagesToDisplay: List<OnboardingPageUiData>,
      pagerState: PagerState,
 +    isTV: Boolean,
      onMakeFirefoxDefaultClick: () -> Unit,
      onMakeFirefoxDefaultSkipClick: () -> Unit,
      onSignInButtonClick: () -> Unit,
-@@ -393,7 +397,7 @@ private fun OnboardingContent(
+@@ -381,7 +385,7 @@ internal fun OnboardingContent(
+             isVisible =
+                 !isNonLargeScreenLandscape(
+                     isLargeScreen = layout.isLarge,
+-                    isLandscape = layout.isLandscape,
++                    isLandscape = IFDeviceUtils.isTV(context) || layout.isLandscape,
+                 ),
+             isSolidBackground = layout.isSmall,
+         )
+@@ -406,7 +410,7 @@ internal fun OnboardingContent(
                      Modifier.fillMaxWidth().run {
                          if (layout.isSmall) fillMaxSize() else height(layout.pagerHeight)
                      },
@@ -203,19 +212,18 @@ index 8e36d42a548f2..3ba6e77df841b 100644
                  contentPadding = layout.contentPadding,
                  pageSize = PageSize.Fill,
                  beyondViewportPageCount = 2,
-@@ -521,7 +525,7 @@ private fun getOnboardingLayout(scope: BoxWithConstraintsScope): OnboardingLayou
-     val config = LocalConfiguration.current
-     val isSmall = scope.maxHeight <= SMALL_SCREEN_MAX_HEIGHT
-     val isLarge = context.isLargeScreenSize()
--    val isLandscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE
-+    val isLandscape = IFDeviceUtils.isTV(context) || config.orientation == Configuration.ORIENTATION_LANDSCAPE
- 
-     val pagerWidth =
-         pageContentWidth(
-@@ -676,6 +680,7 @@ private fun OnboardingScreenPreview() {
+@@ -544,6 +548,7 @@ private fun OnboardingScreenPreview() {
                  rememberPagerState(initialPage = 0) {
                      pageCount
                  },
++            isTV = false,
+             onMakeFirefoxDefaultClick = {},
+             onMakeFirefoxDefaultSkipClick = {},
+             onSignInButtonClick = {},
+@@ -578,6 +583,7 @@ private fun OnboardingScreenPairingPreview() {
+         OnboardingContent(
+             pagesToDisplay = listOf(syncPairingPageUiData),
+             pagerState = rememberPagerState(initialPage = 0) { 1 },
 +            isTV = false,
              onMakeFirefoxDefaultClick = {},
              onMakeFirefoxDefaultSkipClick = {},

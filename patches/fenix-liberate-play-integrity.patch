@@ -115,10 +115,10 @@ index 30cd9f1c78..5f28566747 100644
              storage = storage,
              mlpaService = fenixMlpaService,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/ipprotection/IPProtection.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/ipprotection/IPProtection.kt
-index a710dde8c386..a2d616f50399 100644
+index e2c88198cb72..569ae5a50ee8 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/ipprotection/IPProtection.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/ipprotection/IPProtection.kt
-@@ -9,12 +9,12 @@ import androidx.lifecycle.ProcessLifecycleOwner
+@@ -9,13 +9,13 @@ import androidx.lifecycle.ProcessLifecycleOwner
  import mozilla.components.browser.state.store.BrowserStore
  import mozilla.components.concept.engine.Engine
  import mozilla.components.feature.ipprotection.IPProtectionFeature
@@ -127,13 +127,14 @@ index a710dde8c386..a2d616f50399 100644
  import mozilla.components.feature.ipprotection.storage.DefaultIPProtectionLocationRepository
  import mozilla.components.feature.ipprotection.storage.IPProtectionStorageSynchronizer
  import mozilla.components.feature.ipprotection.store.IPProtectionStore
+ import mozilla.components.feature.ipprotection.store.middleware.IPProtectionEngineMiddleware
  import mozilla.components.feature.ipprotection.store.middleware.IPProtectionLocationMiddleware
 -import mozilla.components.lib.integrity.googleplay.GooglePlayIntegrityClient
 +// import mozilla.components.lib.integrity.googleplay.GooglePlayIntegrityClient
  import mozilla.components.service.fxa.manager.FxaAccountManager
  import mozilla.components.service.fxa.store.SyncStore
  import mozilla.components.support.base.log.logger.Logger
-@@ -37,7 +37,7 @@ import org.mozilla.fenix.utils.Settings
+@@ -38,7 +38,7 @@ import org.mozilla.fenix.utils.Settings
   */
  data class IPProtectionAuthSources(
      val fxaAccountManager: Lazy<FxaAccountManager>,
@@ -142,10 +143,10 @@ index a710dde8c386..a2d616f50399 100644
  )
  
  /** Provides access to IP Protection related components. */
-@@ -90,7 +90,7 @@ class IPProtection(
-             store = store,
+@@ -93,7 +93,7 @@ class IPProtection(
              engine = engine,
              accountManager = authSources.fxaAccountManager.value,
+             engineMiddleware = engineMiddleware,
 -            extraAuthProvider = IPProtectionGpiProvider(authSources.integrityClient.value),
 +            extraAuthProvider = null,
          )

@@ -55,6 +55,7 @@ object FenixSettingsVisibilityManager {
   ) {
     val settings: Settings = context.components.settings
 
+    displayPreference(context, R.string.pref_key_credit_cards_enable_security_code, prefFragment)
     displayPreference(context, R.string.pref_key_debug_force_weekly_privacy_report_notification, prefFragment)
     displayPreference(context, R.string.pref_key_enable_homepage_as_new_tab, prefFragment)
     displayPreference(context, R.string.pref_key_enable_import_bookmarks, prefFragment)

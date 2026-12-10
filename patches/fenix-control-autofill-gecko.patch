@@ -8,7 +8,7 @@ If autofill is enabled/disabled from the browser's UI settings, this ensures tha
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/AutofillSettingFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/AutofillSettingFragment.kt
-index 7acca4ad5b24..84679c01f884 100644
+index 32a0724f0d01..c012c4331867 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/AutofillSettingFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/AutofillSettingFragment.kt
 @@ -59,6 +59,7 @@ import org.mozilla.fenix.settings.autofill.ui.AutofillSettingsStore
@@ -19,21 +19,15 @@ index 7acca4ad5b24..84679c01f884 100644
  
  /**
   * Autofill settings fragment displays a list of settings related to auto filling, adding and syncing credit cards and
-@@ -133,7 +134,12 @@ class AutofillSettingFragment : BiometricPromptPreferenceFragment(), SystemInset
-     internal fun updateSaveAndAutofillCardsSwitch() {
-         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_credit_cards_save_and_autofill_cards).apply {
-             isChecked = context.components.settings.shouldAutofillCreditCardDetails
--            onPreferenceChangeListener = SharedPreferenceUpdater()
-+            onPreferenceChangeListener = object : SharedPreferenceUpdater() {
-+                override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-+                    GeckoSettingsBridge.setCardAutofillEnabled(context, requireComponents.core.engine)
-+                    return super.onPreferenceChange(preference, newValue)
-+                }
-+            }
-         }
-     }
- 
-@@ -141,7 +147,12 @@ class AutofillSettingFragment : BiometricPromptPreferenceFragment(), SystemInset
+@@ -140,6 +141,7 @@ class AutofillSettingFragment : BiometricPromptPreferenceFragment(), SystemInset
+                     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
+                         val changed = super.onPreferenceChange(preference, newValue)
+                         updateSaveSecurityCodesSwitch()
++                        GeckoSettingsBridge.setCardAutofillEnabled(context, requireComponents.core.engine)
+                         return changed
+                     }
+                 }
+@@ -165,7 +167,12 @@ class AutofillSettingFragment : BiometricPromptPreferenceFragment(), SystemInset
      internal fun updateSaveAndAutofillAddressesSwitch() {
          requirePreference<SwitchPreferenceCompat>(R.string.pref_key_addresses_save_and_autofill_addresses).apply {
              isChecked = context.components.settings.shouldAutofillAddressDetails

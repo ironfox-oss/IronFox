@@ -8,10 +8,10 @@ Disables and prevents A/B testing/experimentation and remote configuration of se
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
-index 8ebaa678cbc3..ab087950f047 100644
+index 5cc05febb160..4412cbab8435 100644
 --- a/mobile/android/fenix/app/nimbus.fml.yaml
 +++ b/mobile/android/fenix/app/nimbus.fml.yaml
-@@ -13,20 +13,20 @@ includes:
+@@ -14,15 +14,15 @@ includes:
    - onboarding.fml.yaml
    - messaging-fenix.fml.yaml
  import:
@@ -21,13 +21,8 @@ index 8ebaa678cbc3..ab087950f047 100644
 -      pdfjs:
 -        - channel: developer
 -          value: {
--          download-button: false,
--          open-in-app-button: false
--        }
--        - channel: nightly
--          value: {
--          download-button: false,
--          open-in-app-button: false
+-          download-button: true,
+-          open-in-app-button: true
 -        }
 +#  - path: ../../android-components/components/browser/engine-gecko/geckoview.fml.yaml
 +#    channel: release
@@ -35,22 +30,17 @@ index 8ebaa678cbc3..ab087950f047 100644
 +#      pdfjs:
 +#        - channel: developer
 +#          value: {
-+#          download-button: false,
-+#          open-in-app-button: false
-+#        }
-+#        - channel: nightly
-+#          value: {
-+#          download-button: false,
-+#          open-in-app-button: false
++#          download-button: true,
++#          open-in-app-button: true
 +#        }
    - path: ../../android-components/components/feature/fxsuggest/fxsuggest.fml.yaml
      channel: release
      features:
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-index 35903275d6..60f7382192 100644
+index a1b93d90cd9c..a3f0708f686d 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-@@ -112,7 +112,7 @@ import org.mozilla.fenix.components.appstate.AppAction
+@@ -117,7 +117,7 @@ import org.mozilla.fenix.components.appstate.AppAction
  import org.mozilla.fenix.components.initializeGlean
  import org.mozilla.fenix.components.metrics.MozillaProductDetector
  import org.mozilla.fenix.components.startMetricsIfEnabled
@@ -58,11 +48,11 @@ index 35903275d6..60f7382192 100644
 +// import org.mozilla.fenix.experiments.maybeFetchExperiments
  import org.mozilla.fenix.ext.application
  import org.mozilla.fenix.ext.components
- import org.mozilla.fenix.ext.containsQueryParameters
-@@ -633,13 +633,13 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+ import org.mozilla.fenix.ext.isCustomEngine
+@@ -657,13 +657,13 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+         }
      }
  
-     @OptIn(ExperimentalAndroidComponentsApi::class)
 -    private fun queueNimbusFetchInForeground(queue: RunWhenReadyQueue) =
 -        runOnVisualCompleteness(queue) {
 +    private fun queueNimbusFetchInForeground(queue: RunWhenReadyQueue) {

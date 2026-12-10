@@ -1252,18 +1252,14 @@ function build_as() {
   verify_exec "${IRONFOX_BASH}" 'IRONFOX_BASH' || return 1
 
   # First, clean our environment
-  ## (The presence of CI prevents building libraries from `libs/verify-ci-android-environment.sh`)
+  ## (The presence of `CI` prevents building libraries from `libs/verify-ci-android-environment.sh`)
   unset CI
-  unset JAVA_HOME
 
   pushd "${IRONFOX_AS}" || return 1
-  export JAVA_HOME="${IRONFOX_JDK_17_HOME}"
   "${IRONFOX_BASH}" "${IRONFOX_AS}/libs/verify-android-environment.sh" || return 1
-  unset JAVA_HOME
-  export JAVA_HOME="${IRONFOX_JAVA_HOME}"
 
   # Build Application Services
-  "${IRONFOX_GRADLE}" ${IRONFOX_GRADLE_FLAGS} -Dorg.gradle.java.home=${IRONFOX_JDK_17_HOME} -Dorg.gradle.java.installations.paths=${IRONFOX_JDK_17_HOME} -Plocal=${IF_LOCAL_AS_VERSION_GRADLE} publish || return 1
+  "${IRONFOX_GRADLE}" ${IRONFOX_GRADLE_FLAGS} -Plocal=${IF_LOCAL_AS_VERSION_GRADLE} publish || return 1
   popd || return 1
 
   echo_green_text 'SUCCESS: Built Application Services'

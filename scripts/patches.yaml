@@ -70,6 +70,13 @@ patches:
     effect: "Resolves build issues and provides more control over the build system."
     category: "Build System"
 
+  - file: "gecko-xcode-min-sdk.patch"
+    name: "Gecko - Xcode SDK version"
+    description: "Sets the Xcode SDK version."
+    reason: "Configures the version of the Xcode SDK."
+    effect: "Resolves build issues on OS X."
+    category: "Build System"
+
   - file: "gecko-ironfox-core.patch"
     name: "Gecko - IronFox core"
     description: "Provides support for core IronFox functionality."
@@ -730,8 +737,8 @@ patches:
     effect: "Protects users against security vulnerabilities and other potential threats, by ensuring their add-ons and Remote Settings are always up to date."
     category: "Security"
 
-  - file: "fenix-enable-encrypted-storage.patch"
-    name: "Fenix - Enable encrypted storage"
+  - file: "a-c-enable-encrypted-storage.patch"
+    name: "Android Components - Enable encrypted storage"
     description: |
      Enables encrypted storage via Android's Keystore system (https://developer.android.com/privacy-and-security/keystore) for
      Firefox account state.
@@ -820,6 +827,13 @@ patches:
     description: "Allows uBlock Origin to run in private browsing windows by default."
     reason: "To ensure that users are protected with strong content blocking in private browsing windows."
     effect: "Users are always protected against ads/tracking/malware/etc."
+    category: "User Experience"
+
+  - file: "fenix-hide-frecent-top-sites.patch"
+    name: "Fenix - Hide frecent top sites"
+    description: "Prevents random recently visited websites from being automatically pinned to the browser homepage."
+    reason: "To improve UX and ensure that users control what sites are pinned to the homepage."
+    effect: "Users are provided with a cleaner UI and a less obnoxious browsing experience."
     category: "User Experience"
 
   - file: "fenix-hide-remove-and-pb-for-builtin-addons.patch"
@@ -1069,11 +1083,4 @@ patches:
     description: "Provides support for a UI setting to enable/disable the installation of add-ons."
     reason: "Leverages enterprise policies to enable/disable installation of add-ons."
     effect: "Users can receive a prompt when add-on installation is disabled from the UI, and the installation of add-ons can be better controlled/fully disabled from policies."
-    category: "User Interface"
-
-  - file: "fenix-ironfox-oled-theme.patch"
-    name: "Fenix - OLED Theme"
-    description: "Adds support for a true OLED black theme."
-    reason: "To provide users with the option to reduce battery consumption and eye strain on OLED displays by using true black theme."
-    effect: "Users can toggle a UI option for an OLED-optimized dark theme, which helps improve visual comfort and power efficiency on OLED screens."
     category: "User Interface"

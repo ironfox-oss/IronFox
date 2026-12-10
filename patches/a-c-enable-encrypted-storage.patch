@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: celenity <celenity@celenity.dev>
+Date: Sun, 05 Jul 2026 20:19:20 +0000
+Subject: [PATCH] Android Components - Enable encrypted storage
+
+Enables encrypted storage via Android's Keystore system (https://developer.android.com/privacy-and-security/keystore) for Firefox account state.
+
+Signed-off-by: celenity <celenity@celenity.dev>
+---
+diff --git a/mobile/android/android-components/components/concept/sync/src/main/java/mozilla/components/concept/sync/Devices.kt b/mobile/android/android-components/components/concept/sync/src/main/java/mozilla/components/concept/sync/Devices.kt
+index e3711c1c19de..307ef739efd3 100644
+--- a/mobile/android/android-components/components/concept/sync/src/main/java/mozilla/components/concept/sync/Devices.kt
++++ b/mobile/android/android-components/components/concept/sync/src/main/java/mozilla/components/concept/sync/Devices.kt
+@@ -139,7 +139,7 @@ data class DeviceConfig(
+     val name: String,
+     val type: DeviceType,
+     val capabilities: Set<DeviceCapability>,
+-    val secureStateAtRest: Boolean = false,
++    val secureStateAtRest: Boolean = true,
+ )
+ 
+ /** Capabilities that a [Device] may have. */
+-- 

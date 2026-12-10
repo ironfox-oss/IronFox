@@ -21,19 +21,19 @@ index 83bfdf85e628..24469c93760f 100644
      <uses-permission android:name="android.permission.WAKE_LOCK"/>
      <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 diff --git a/mobile/android/geckoview/src/main/java/org/mozilla/geckoview/GeckoRuntime.java b/mobile/android/geckoview/src/main/java/org/mozilla/geckoview/GeckoRuntime.java
-index 20e44673a3348..d5c68c139a707 100644
+index f30b133ab5da..93b52733d571 100644
 --- a/mobile/android/geckoview/src/main/java/org/mozilla/geckoview/GeckoRuntime.java
 +++ b/mobile/android/geckoview/src/main/java/org/mozilla/geckoview/GeckoRuntime.java
-@@ -44,7 +44,7 @@ import java.util.Map;
- import org.mozilla.gecko.Clipboard;
+@@ -43,7 +43,7 @@ import org.mozilla.gecko.Clipboard;
  import org.mozilla.gecko.EventDispatcher;
  import org.mozilla.gecko.GeckoAppShell;
+ import org.mozilla.gecko.GeckoJavaSampler;
 -import org.mozilla.gecko.GeckoNetworkManager;
 +// import org.mozilla.gecko.GeckoNetworkManager;
  import org.mozilla.gecko.GeckoScreenChangeListener;
  import org.mozilla.gecko.GeckoScreenOrientation;
  import org.mozilla.gecko.GeckoScreenOrientation.ScreenOrientation;
-@@ -191,7 +191,7 @@ public final class GeckoRuntime implements Parcelable {
+@@ -192,7 +192,7 @@ public final class GeckoRuntime implements Parcelable {
        GeckoAppShell.resumeLocation();
        // Monitor network status and send change notifications to Gecko
        // while active.
@@ -41,8 +41,8 @@ index 20e44673a3348..d5c68c139a707 100644
 +//      GeckoNetworkManager.getInstance().start(GeckoAppShell.getApplicationContext());
  
        // Set settings that may have changed between last app opening
-       GeckoAppShell.setIs24HourFormat(
-@@ -215,7 +215,7 @@ public final class GeckoRuntime implements Parcelable {
+       ThreadUtils.postToBackgroundThread(
+@@ -221,7 +221,7 @@ public final class GeckoRuntime implements Parcelable {
        // Pause listening for locations when in background
        GeckoAppShell.pauseLocation();
        // Stop monitoring network status while inactive.

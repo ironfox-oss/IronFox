@@ -23,10 +23,10 @@ index d867c71ba500..8b6f86ab1ecc 100644
      // Reading the sentry token from a local file (if it exists). In a release task on taskcluster it will be available.
      buildConfigField 'String', 'SENTRY_TOKEN', 'null'
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
-index f41f6dcd029d..fbd91c4b2cb1 100644
+index 6d425f1a1102..fb33d4f9eacc 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
-@@ -63,14 +63,14 @@ import mozilla.components.feature.recentlyclosed.RecentlyClosedTabsStorage
+@@ -65,14 +65,14 @@ import mozilla.components.feature.recentlyclosed.RecentlyClosedTabsStorage
  import mozilla.components.feature.search.SearchApplicationName
  import mozilla.components.feature.search.SearchDeviceType
  import mozilla.components.feature.search.SearchUpdateChannel
@@ -44,16 +44,16 @@ index f41f6dcd029d..fbd91c4b2cb1 100644
  import mozilla.components.feature.session.HistoryDelegate
  import mozilla.components.feature.session.middleware.LastAccessMiddleware
  import mozilla.components.feature.session.middleware.undo.UndoMiddleware
-@@ -146,7 +146,7 @@ import org.mozilla.fenix.summarization.eligibility.SummarizationEligibilityCheck
- import org.mozilla.fenix.summarization.onboarding.FenixSummarizationFeatureConfiguration
- import org.mozilla.fenix.summarization.onboarding.SummarizationFeatureDiscoveryConfiguration
+@@ -151,7 +151,7 @@ import org.mozilla.fenix.summarization.onboarding.SummarizationFeatureDiscoveryC
+ import org.mozilla.fenix.tabgroups.FenixTabGroupsFeatureDiscoveryConfiguration
  import org.mozilla.fenix.tabgroups.middleware.TabGroupMiddleware
+ import org.mozilla.fenix.tabstray.repository.uistate.DefaultTabManagerUiStateRepository
 -import org.mozilla.fenix.telemetry.TelemetryMiddleware
 +// import org.mozilla.fenix.telemetry.TelemetryMiddleware
  import org.mozilla.fenix.translations.TranslationsEnabledSettings
  import org.mozilla.fenix.utils.Settings.DeleteDownloadBehavior
  import org.mozilla.fenix.utils.getUndoDelay
-@@ -325,12 +325,12 @@ class Core(
+@@ -331,12 +331,12 @@ class Core(
       * of the process. application-services only holds a weak reference to each client and skips collections whose
       * client has been collected, so a short-lived repository would opt `search-telemetry-v2` out of syncing entirely.
       */
@@ -68,7 +68,7 @@ index f41f6dcd029d..fbd91c4b2cb1 100644
  
      /** The [BrowserStore] holds the global [BrowserState]. */
      val store by lazy {
-@@ -373,7 +373,7 @@ class Core(
+@@ -379,7 +379,7 @@ class Core(
                          ),
                  ),
                  ReaderViewMiddleware(),
@@ -77,16 +77,16 @@ index f41f6dcd029d..fbd91c4b2cb1 100644
                  ThumbnailsMiddleware(thumbnailStorage),
                  UndoMiddleware(context.components.settings.getUndoDelay()),
                  RegionMiddleware(context, locationService, applicationScope = applicationScope),
-@@ -386,7 +386,7 @@ class Core(
+@@ -392,7 +392,7 @@ class Core(
                  ),
-                 RecordingDevicesMiddleware(context, context.components.notificationsDelegate),
-                 PromptMiddleware(),
+                 RecordingDevicesMiddleware(context, context.components.notificationsDelegate, applicationScope),
+                 PromptMiddleware(applicationScope),
 -                AdsTelemetryMiddleware(adsTelemetry),
 +//                AdsTelemetryMiddleware(adsTelemetry),
                  LastMediaAccessMiddleware(),
                  HistoryMetadataMiddleware(historyMetadataService),
                  ProtectionsDashboardMiddleware(protectionsStorage),
-@@ -432,13 +432,13 @@ class Core(
+@@ -439,13 +439,13 @@ class Core(
                  // Install the "icons" WebExtension to automatically load icons for every visited website.
                  icons.install(engine, this)
  
@@ -102,7 +102,7 @@ index f41f6dcd029d..fbd91c4b2cb1 100644
  
                  WebNotificationFeature(
                      context,
-@@ -499,7 +499,7 @@ class Core(
+@@ -507,7 +507,7 @@ class Core(
          )
      }
  
@@ -111,7 +111,7 @@ index f41f6dcd029d..fbd91c4b2cb1 100644
          context.components.analytics.metrics
      }
  
-@@ -509,7 +509,7 @@ class Core(
+@@ -517,7 +517,7 @@ class Core(
  
      val searchTelemetry by lazy {
          InContentTelemetry()

@@ -236,6 +236,7 @@ function setup_path() {
   add_to_full_path "${IRONFOX_CLANG_PP}" 'IRONFOX_CLANG_PP' 'clang++' || return 1
   add_to_full_path "${IRONFOX_CMAKE}" 'IRONFOX_CMAKE' 'cmake' || return 1
   add_to_full_path "${IRONFOX_CMP}" 'IRONFOX_CMP' 'cmp' || return 1
+  add_to_full_path "${IRONFOX_COMM}" 'IRONFOX_COMM' 'comm' || return 1
   add_to_full_path "${IRONFOX_CP}" 'IRONFOX_CP' 'cp' || return 1
   add_to_full_path "${IRONFOX_CPP}" 'IRONFOX_CPP' 'cpp' || return 1
   add_to_full_path "${IRONFOX_CPLUSPLUS}" 'IRONFOX_CPLUSPLUS' 'c++' || return 1

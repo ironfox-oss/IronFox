@@ -1,52 +1,35 @@
-diff --git a/build.gradle b/build.gradle
-index 4610b3d68..4d486cd04 100644
---- a/build.gradle
-+++ b/build.gradle
-@@ -3,10 +3,10 @@
- buildscript {
-     ext.build = [
-         // These must be kept in sync with the android components in mozilla-central.
--        compileSdkMajorVersion: 36,
--        compileSdkMinorVersion: 1,
--        targetSdkVersion: 36,
--        minSdkVersion: 26,
-+        compileSdkMajorVersion: {IRONFOX_ANDROID_COMPILE_SDK_VERSION_MAJOR},
-+        compileSdkMinorVersion: {IRONFOX_ANDROID_COMPILE_SDK_VERSION_MINOR},
-+        targetSdkVersion: {IRONFOX_ANDROID_TARGET_SDK},
-+        minSdkVersion: {IRONFOX_ANDROID_MIN_SDK},
-         jvmTargetCompatibility: 17,
-     ]
- 
 diff --git a/settings.gradle b/settings.gradle
-index a5f588255..e9db3e7b4 100644
+index 4e6008b..2a3b992 100644
 --- a/settings.gradle
 +++ b/settings.gradle
-@@ -200,11 +200,11 @@ gradle.projectsLoaded { ->
+@@ -189,12 +189,12 @@ gradle.projectsLoaded { ->
              calcVersion(buildconfig), // version,
              calcGroupId(buildconfig), // componentsGroupId
              17, // jvmTargetCompatibility,
--            36, // compileSdkMajorVersion,
--            1,  // compileSdkMinorVersion,
+-            37, // compileSdkMajorVersion,
+-            2,  // compileSdkMinorVersion,
 -            26, // minSdkVersion,
--            36, // targetSdkVersion,
--            "29.0.14206865", // ndkVersion - Keep it in sync in TC Dockerfile.
+-            37, // targetSdkVersion,
+-            "37.0.0", // buildToolsVersion - Keep it in sync in TC Dockerfile.
+-            "30.0.16248370", // ndkVersion - Keep it in sync in TC Dockerfile.
 +            {IRONFOX_ANDROID_COMPILE_SDK_VERSION_MAJOR}, // compileSdkMajorVersion,
 +            {IRONFOX_ANDROID_COMPILE_SDK_VERSION_MINOR},  // compileSdkMinorVersion,
 +            {IRONFOX_ANDROID_MIN_SDK}, // minSdkVersion,
 +            {IRONFOX_ANDROID_TARGET_SDK}, // targetSdkVersion,
++            System.getenv("IRONFOX_ANDROID_SDK_BUILD_TOOLS_REVISION"), // buildToolsVersion - Keep it in sync in TC Dockerfile.
 +            System.getenv("IRONFOX_ANDROID_NDK_REVISION"), // ndkVersion - Keep it in sync in TC Dockerfile.
          )
      }
  }
 diff --git a/components/support/rc_crypto/nss/nss_build_common/src/lib.rs b/components/support/rc_crypto/nss/nss_build_common/src/lib.rs
-index 3a7336810..272945306 100644
+index f4d676a..9e2be3d 100644
 --- a/components/support/rc_crypto/nss/nss_build_common/src/lib.rs
 +++ b/components/support/rc_crypto/nss/nss_build_common/src/lib.rs
 @@ -92,7 +92,7 @@ fn link_nss_libs(kind: LinkingKind) {
      let target_arch = env::var("CARGO_CFG_TARGET_ARCH").unwrap();
      if target_arch == "x86_64" && target_os == "android" {
          let android_home = env::var("ANDROID_HOME").expect("ANDROID_HOME not set");
--        const ANDROID_NDK_VERSION: &str = "29.0.14206865";
+-        const ANDROID_NDK_VERSION: &str = "30.0.16248370";
 +        let ANDROID_NDK_VERSION = env::var("IRONFOX_ANDROID_NDK_REVISION").expect("IRONFOX_ANDROID_NDK_REVISION not set");
          // One of these will exist, depending on the host platform.
          const DARWIN_X86_64_LIB_DIR: &str =

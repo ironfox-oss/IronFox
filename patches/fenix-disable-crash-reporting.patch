@@ -49,19 +49,19 @@ index d5b5159843cf..f3d4927f041e 100644
      }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-index 75f51971cb20..0955ced3949e 100644
+index a1b93d90cd9c..c16f7571574a 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/FenixApplication.kt
-@@ -136,7 +136,7 @@ import org.mozilla.fenix.push.WebPushEngineIntegration
+@@ -142,7 +142,7 @@ import org.mozilla.fenix.push.WebPushEngineIntegration
  import org.mozilla.fenix.session.VisibilityLifecycleCallback
  import org.mozilla.fenix.settings.doh.DefaultDohSettingsProvider
  import org.mozilla.fenix.settings.doh.DohSettingsProvider
 -import org.mozilla.fenix.startupCrash.StartupCrashActivity
 +// import org.mozilla.fenix.startupCrash.StartupCrashActivity
- import org.mozilla.fenix.theme.DefaultThemeProvider
- import org.mozilla.fenix.theme.Theme
- import org.mozilla.fenix.theme.Theme.Private
-@@ -219,7 +219,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+ import org.mozilla.fenix.theme.ThemeProvider
+ import org.mozilla.fenix.theme.getTheme
+ import org.mozilla.fenix.utils.Settings
+@@ -240,7 +240,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
          //
          // Note: This doesn't setup any [UncaughtExceptionHandler].
          // Note: Gecko processes have their own crash handling mechanisms.
@@ -70,8 +70,8 @@ index 75f51971cb20..0955ced3949e 100644
  
          // While this [initializeFenixProcess] method is run for _all processes_ in the app, we only
          // do global initialization for the _main process_ here. This main process initialization
-@@ -705,17 +705,17 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
-         components.ipProtection.storageSynchronizer.initialize()
+@@ -758,17 +758,17 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+         }
      }
  
 -    private fun setupCrashReporting(): CrashReporter {
@@ -92,7 +92,7 @@ index 75f51971cb20..0955ced3949e 100644
      }
  
      private fun initializeNimbus() {
-@@ -740,7 +740,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
+@@ -793,7 +793,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
       */
      private fun setupMegazordInitial() {
          // Rust components must be initialized at the very beginning, before any other Rust call, ...
@@ -100,7 +100,7 @@ index 75f51971cb20..0955ced3949e 100644
 +        AppServicesInitializer.init(AppServicesConfig())
      }
  
-     @OptIn(DelicateCoroutinesApi::class) // GlobalScope usage
+     private fun setupMegazordNetwork(): Deferred<Unit> {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/crashtools/CrashTools.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/crashtools/CrashTools.kt
 index 05c401dc3cac..560f13167e7d 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/crashtools/CrashTools.kt

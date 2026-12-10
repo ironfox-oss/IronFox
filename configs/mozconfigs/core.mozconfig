@@ -172,7 +172,7 @@ export RUSTDOC="${IRONFOX_RUSTDOC}"
 export RUSTFMT="${IRONFOX_RUSTFMT}"
 
 ## Set Gradle flags
-export GRADLE_FLAGS="${IRONFOX_GRADLE_FLAGS} -Pofficial -Dorg.gradle.java.home=${IRONFOX_JDK_17_HOME} -Dorg.gradle.java.installations.paths=${IRONFOX_JDK_17_HOME}"
+export GRADLE_FLAGS="${IRONFOX_GRADLE_FLAGS} -Pofficial"
 
 ## Skip checks for unwanted/unused API keys
 ac_add_options --without-adjust-sdk-keyfile

@@ -1,57 +1,57 @@
 diff --git a/Makefile b/Makefile
-index 6fa2c001..1f59430b 100644
+index e41038dd..0c5b85a0 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -167,7 +167,7 @@ docs-python: build-python ## Build the Python documentation
+@@ -162,7 +162,7 @@ docs-python: build-python ## Build the Python documentation
  .PHONY: docs docs-rust docs-swift
  
  docs-metrics: setup-python ## Build the internal metrics documentation
--	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.0
-+#	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.0
+-	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.1
++#	$(GLEAN_PYENV)/bin/pip install glean_parser~=22.1
  	$(GLEAN_PYENV)/bin/glean_parser translate --allow-reserved \
  		 -f markdown \
  		 -o ./docs/user/user/collected-metrics \
 diff --git a/pyproject.toml b/pyproject.toml
-index 4acedafc..9e067d9a 100644
+index e22926ea..32b91998 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -22,7 +22,7 @@ maintainers = [
  
  dependencies = [
    "semver>=2.13.0",
--  "glean_parser~=22.0",
+-  "glean_parser~=22.1",
 +  "glean_parser~={IRONFOX_GLEAN_PARSER_VERSION}",
  ]
  
  [project.urls]
 diff --git a/glean-core/Cargo.toml b/glean-core/Cargo.toml
-index 8cea5c7a..b5fc801f 100644
+index 698d3d84..2ef5fc18 100644
 --- a/glean-core/Cargo.toml
 +++ b/glean-core/Cargo.toml
 @@ -21,7 +21,7 @@ include = [
  rust-version = "1.90"
  
  [package.metadata.glean]
--glean-parser = "22.0.1"
+-glean-parser = "22.1.1"
 +glean-parser = "{IRONFOX_GLEAN_PARSER_VERSION}"
  
  [badges]
  circle-ci = { repository = "mozilla/glean", branch = "main" }
 diff --git a/glean-core/build/src/lib.rs b/glean-core/build/src/lib.rs
-index 61c9bfae..23318348 100644
+index 26f478bc..23318348 100644
 --- a/glean-core/build/src/lib.rs
 +++ b/glean-core/build/src/lib.rs
 @@ -39,7 +39,7 @@ use std::{env, path::PathBuf};
  
  use xshell_venv::{Result, Shell, VirtualEnv};
  
--const GLEAN_PARSER_VERSION: &str = "22.0.1";
+-const GLEAN_PARSER_VERSION: &str = "22.1.1";
 +let GLEAN_PARSER_VERSION = env::var("IRONFOX_GLEAN_PARSER_VERSION").expect("IRONFOX_GLEAN_PARSER_VERSION not set");
  
  /// A Glean Rust bindings generator.
  pub struct Builder {
 diff --git a/glean-core/python/glean/__init__.py b/glean-core/python/glean/__init__.py
-index fc9b0ad3..18231d44 100644
+index a0b2fa97..18231d44 100644
 --- a/glean-core/python/glean/__init__.py
 +++ b/glean-core/python/glean/__init__.py
 @@ -19,6 +19,7 @@ from .config import Configuration
@@ -66,25 +66,25 @@ index fc9b0ad3..18231d44 100644
  __email__ = "glean-team@mozilla.com"
  
  
--GLEAN_PARSER_VERSION = "22.0.1"
+-GLEAN_PARSER_VERSION = "22.1.1"
 +GLEAN_PARSER_VERSION = os.environ.get("IRONFOX_GLEAN_PARSER_VERSION")
  parser_version = VersionInfo.parse(GLEAN_PARSER_VERSION)
  parser_version_next_major = parser_version.bump_major()
  
 diff --git a/gradle-plugin/src/main/groovy/mozilla/telemetry/glean-gradle-plugin/GleanGradlePlugin.groovy b/gradle-plugin/src/main/groovy/mozilla/telemetry/glean-gradle-plugin/GleanGradlePlugin.groovy
-index c1b5aa9f..13a00eed 100644
+index d50d72af..157d9e53 100644
 --- a/gradle-plugin/src/main/groovy/mozilla/telemetry/glean-gradle-plugin/GleanGradlePlugin.groovy
 +++ b/gradle-plugin/src/main/groovy/mozilla/telemetry/glean-gradle-plugin/GleanGradlePlugin.groovy
 @@ -63,7 +63,7 @@ abstract class GleanMetricsYamlTransform implements TransformAction<TransformPar
  @SuppressWarnings("GrPackage")
  class GleanPlugin implements Plugin<Project> {
      // The version of glean_parser to install from PyPI.
--    private String GLEAN_PARSER_VERSION = "22.0"
+-    private String GLEAN_PARSER_VERSION = "22.1"
 +    private String GLEAN_PARSER_VERSION = System.getenv("IRONFOX_GLEAN_PARSER_VERSION")
  
      private String TASK_NAME_PREFIX = "gleanGenerateMetrics"
  
-@@ -467,7 +467,7 @@ except:
+@@ -467,10 +467,11 @@ except:
      }
  
      def gleanParserVersion(Project project) {
@@ -93,3 +93,7 @@ index c1b5aa9f..13a00eed 100644
              println("glean_parser override detected. Using ${project.ext.gleanParserOverride}")
              return project.ext.gleanParserOverride
          } else {
++            println("Using glean_parser version: '${GLEAN_PARSER_VERSION}'")
+             return GLEAN_PARSER_VERSION
+         }
+     }

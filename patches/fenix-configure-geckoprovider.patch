@@ -8,12 +8,12 @@ Configures Firefox's implementation of GeckoView (GeckoProvider).
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
-index 0d72d61e72a8..2c54043e98a3 100644
+index 621f267833de..235d65f4b050 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/gecko/GeckoProvider.kt
-@@ -7,14 +7,14 @@ package org.mozilla.fenix.gecko
- import android.content.Context
+@@ -8,14 +8,14 @@ import android.content.Context
  import androidx.annotation.VisibleForTesting
+ import kotlinx.coroutines.CoroutineScope
  import mozilla.components.browser.engine.gecko.autofill.GeckoAutocompleteStorageDelegate
 -import mozilla.components.browser.engine.gecko.crash.GeckoCrashPullDelegate
 +// import mozilla.components.browser.engine.gecko.crash.GeckoCrashPullDelegate
@@ -29,8 +29,8 @@ index 0d72d61e72a8..2c54043e98a3 100644
  import mozilla.components.service.sync.autofill.GeckoCreditCardsAddressesStorageDelegate
  import mozilla.components.service.sync.logins.GeckoLoginStorageDelegate
  import org.mozilla.fenix.Config
-@@ -71,14 +71,14 @@ object GeckoProvider {
-                 ),
+@@ -86,14 +86,14 @@ object GeckoProvider {
+                 applicationScope = applicationScope,
              )
  
 -        geckoRuntime.crashPullDelegate =
@@ -46,10 +46,10 @@ index 0d72d61e72a8..2c54043e98a3 100644
  
          return geckoRuntime
      }
-@@ -90,8 +90,8 @@ object GeckoProvider {
-     ): GeckoRuntimeSettings {
+@@ -106,8 +106,8 @@ object GeckoProvider {
          val builder =
              GeckoRuntimeSettings.Builder()
+                 .proguardUuid(context.components.buildMetadata.proguardUuid)
 -                .crashHandler(CrashHandlerService::class.java)
 -                .experimentDelegate(NimbusExperimentDelegate())
 +//                .crashHandler(CrashHandlerService::class.java)

@@ -3,11 +3,6 @@ buildscript {
   repositories {
     gradle.configureMavenRepositories(delegate)
   }
-
-  // Plug-in classes
-  dependencies {
-    classpath libs.android.gradle.plugin
-  }
 }
 
 plugins {

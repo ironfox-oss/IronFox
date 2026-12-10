@@ -253,7 +253,7 @@ index 998824ba25f8..1c3ac4543bdb 100644
          settings.onboardingCurrentPageIndex = 0
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingMapper.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingMapper.kt
-index 6cdf6939ec82..3200067e2193 100644
+index caf20fdfc563..885dc3cc9759 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingMapper.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingMapper.kt
 @@ -4,6 +4,11 @@
@@ -265,10 +265,10 @@ index 6cdf6939ec82..3200067e2193 100644
 +import org.mozilla.fenix.nimbus.IfOnboardingPreferenceUpdaterType
 +import org.mozilla.fenix.nimbus.IfPreferencesData
 +import org.mozilla.fenix.nimbus.IfPreferenceUpdaterData
+ import androidx.annotation.DrawableRes
+ import mozilla.components.ui.icons.R as iconsR
  import org.mozilla.fenix.nimbus.MarketingData
- import org.mozilla.fenix.nimbus.OnboardingCardData
- import org.mozilla.fenix.nimbus.OnboardingCardType
-@@ -90,6 +95,8 @@ private fun OnboardingCardData.toPageUiData() = cardType?.let { type ->
+@@ -82,6 +87,8 @@ private fun OnboardingCardData.toPageUiData() = cardType?.let { type ->
          secondaryButtonLabel = secondaryButtonLabel.ifEmpty { null },
          termsOfService = extraData?.termOfServiceData?.toOnboardingTermsOfService(),
          marketingData = extraData?.marketingData?.toOnboardingMarketingData(),
@@ -277,8 +277,8 @@ index 6cdf6939ec82..3200067e2193 100644
      )
  }
  
-@@ -99,6 +106,9 @@ private fun OnboardingCardType.toPageUiDataType() =
-         OnboardingCardType.SYNC_SIGN_IN -> OnboardingPageUiData.Type.SYNC_SIGN_IN
+@@ -92,6 +99,9 @@ private fun OnboardingCardType.toPageUiDataType() =
+         OnboardingCardType.SYNC_PAIRING -> OnboardingPageUiData.Type.SYNC_PAIRING
          OnboardingCardType.TERMS_OF_SERVICE -> OnboardingPageUiData.Type.TERMS_OF_SERVICE
          OnboardingCardType.MARKETING_DATA -> OnboardingPageUiData.Type.MARKETING_DATA
 +        OnboardingCardType.IF_PREFERENCE_DOH -> OnboardingPageUiData.Type.IF_PREFERENCE_DOH
@@ -287,7 +287,7 @@ index 6cdf6939ec82..3200067e2193 100644
      }
  
  private fun TermsOfServiceData.toOnboardingTermsOfService() =
-@@ -127,6 +137,41 @@ private fun MarketingData.toOnboardingMarketingData() =
+@@ -120,6 +130,41 @@ private fun MarketingData.toOnboardingMarketingData() =
          bodyThreeText = bodyLineThreeText,
      )
  
@@ -329,8 +329,8 @@ index 6cdf6939ec82..3200067e2193 100644
  /**
   * Mapper to convert [OnboardingPageUiData] to [OnboardingPageState] that is a param for [OnboardingPage] composable.
   */
-@@ -140,6 +185,9 @@ internal fun mapToOnboardingPageState(
-     onSignInSkipClick: () -> Unit,
+@@ -136,6 +181,9 @@ internal fun mapToOnboardingPageState(
+     onSyncPairingSkipClick: () -> Unit,
      onTermsOfServiceButtonClick: () -> Unit,
      onMarketingDataContinueClick: () -> Unit = {},
 +    onIfPreferenceDohButtonClick: () -> Unit,
@@ -339,7 +339,7 @@ index 6cdf6939ec82..3200067e2193 100644
  ): OnboardingPageState =
      when (onboardingPageUiData.type) {
          OnboardingPageUiData.Type.DEFAULT_BROWSER ->
-@@ -173,6 +221,30 @@ internal fun mapToOnboardingPageState(
+@@ -179,6 +227,30 @@ internal fun mapToOnboardingPageState(
                  onNegativeButtonClick = {}, // No negative button option for marketing data.
                  isSmallDevice = isSmallDevice,
              )
@@ -370,8 +370,8 @@ index 6cdf6939ec82..3200067e2193 100644
      }
  
  private fun createOnboardingPageState(
-@@ -192,5 +264,7 @@ private fun createOnboardingPageState(
-             },
+@@ -206,5 +278,7 @@ private fun createOnboardingPageState(
+         onSkipClick = onSkipClick,
          termsOfService = onboardingPageUiData.termsOfService,
          marketingData = onboardingPageUiData.marketingData,
 +        ifPreferenceOptions = onboardingPageUiData.ifPreferencesData,
@@ -458,10 +458,10 @@ index 79a2a84c731f..db1ef08cad8a 100644
  }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-index fa63b8760b91..a41dc72d6ecc 100644
+index 53f12449d7a1..1f0734cc1b15 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingScreen.kt
-@@ -198,6 +198,15 @@ fun OnboardingScreen(
+@@ -205,6 +205,15 @@ fun OnboardingScreen(
              onMarketingDataSkipClick()
              scrollToNextPageOrDismiss()
          },
@@ -474,10 +474,10 @@ index fa63b8760b91..a41dc72d6ecc 100644
 +        onIfPreferenceUpdaterButtonClick = {
 +            scrollToNextPageOrDismiss()
 +        },
-     )
- }
- 
-@@ -297,6 +306,9 @@ private fun OnboardingContent(
+         onSyncPairingScanClick = onSyncPairingScanClick,
+         onSyncPairingEmailClick = onSyncPairingEmailClick,
+         onSyncPairingSkipClick = {
+@@ -358,6 +367,9 @@ internal fun OnboardingContent(
      onMarketingDataLearnMoreClick: () -> Unit,
      onMarketingDataContinueClick: (allowMarketingDataCollection: Boolean) -> Unit,
      onMarketingDataSkipClick: () -> Unit,
@@ -487,17 +487,17 @@ index fa63b8760b91..a41dc72d6ecc 100644
  ) {
      BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
          val layout = getOnboardingLayout(this)
-@@ -338,6 +350,9 @@ private fun OnboardingContent(
-                         onSignInButtonClick = onSignInButtonClick,
-                         onSignInSkipClick = onSignInSkipClick,
-                         onTermsOfServiceButtonClick = onAgreeAndConfirmTermsOfService,
-+                        onIfPreferenceDohButtonClick = onIfPreferenceDohButtonClick,
-+                        onIfPreferencesButtonClick = onIfPreferencesButtonClick,
-+                        onIfPreferenceUpdaterButtonClick = onIfPreferenceUpdaterButtonClick,
-                         isSmallDevice = layout.isSmall,
-                     )
- 
-@@ -412,6 +427,10 @@ private fun OnboardingPageForType(
+@@ -373,6 +385,9 @@ internal fun OnboardingContent(
+                 onSyncPairingEmailClick = onSyncPairingEmailClick,
+                 onSyncPairingSkipClick = onSyncPairingSkipClick,
+                 onTermsOfServiceButtonClick = onAgreeAndConfirmTermsOfService,
++                onIfPreferenceDohButtonClick = onIfPreferenceDohButtonClick,
++                onIfPreferencesButtonClick = onIfPreferencesButtonClick,
++                onIfPreferenceUpdaterButtonClick = onIfPreferenceUpdaterButtonClick,
+                 isSmallDevice = layout.isSmall,
+             )
+         }
+@@ -528,6 +543,10 @@ private fun OnboardingPageForType(
                  state,
                  termsOfServiceEventHandler,
              )
@@ -508,16 +508,26 @@ index fa63b8760b91..a41dc72d6ecc 100644
      }
  }
  
-@@ -586,6 +605,9 @@ private fun OnboardingScreenPreview() {
+@@ -554,6 +573,9 @@ private fun OnboardingScreenPreview() {
              onMarketingOptInToggle = {},
              onMarketingDataContinueClick = {},
              onMarketingDataSkipClick = {},
 +            onIfPreferenceDohButtonClick = {},
 +            onIfPreferencesButtonClick = {},
 +            onIfPreferenceUpdaterButtonClick = {},
-         )
-     }
- }
+             onSyncPairingScanClick = {},
+             onSyncPairingEmailClick = {},
+             onSyncPairingSkipClick = {},
+@@ -588,6 +610,9 @@ private fun OnboardingScreenPairingPreview() {
+             onMarketingOptInToggle = {},
+             onMarketingDataContinueClick = {},
+             onMarketingDataSkipClick = {},
++            onIfPreferenceDohButtonClick = {},
++            onIfPreferencesButtonClick = {},
++            onIfPreferenceUpdaterButtonClick = {},
+             onSyncPairingScanClick = {},
+             onSyncPairingEmailClick = {},
+             onSyncPairingSkipClick = {},
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/doh/root/DohSettingsScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/doh/root/DohSettingsScreen.kt
 index b586b4dc3364..a78aeec72074 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/doh/root/DohSettingsScreen.kt

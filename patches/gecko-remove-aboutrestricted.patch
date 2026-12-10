@@ -8,22 +8,22 @@ Removes the `about:restricted` page (used for ex. parental controls).
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
 diff --git a/docshell/base/nsAboutRedirector.cpp b/docshell/base/nsAboutRedirector.cpp
-index 6789b3d1d8ba..c18b4ac94ab0 100644
+index dddede32d573..f594b9ed1a63 100644
 --- a/docshell/base/nsAboutRedirector.cpp
 +++ b/docshell/base/nsAboutRedirector.cpp
-@@ -172,11 +172,11 @@ static const RedirEntry kRedirMap[] = {
+@@ -178,11 +178,11 @@ static const RedirEntry kRedirMap[] = {
           nsIAboutModule::HIDE_FROM_ABOUTABOUT},
      {"processes", "chrome://global/content/aboutProcesses.html",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
 -    {"restricted",
 -     "chrome://global/content/aboutRestricted/aboutRestricted.html",
 -     nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
--         nsIAboutModule::URI_CAN_LOAD_IN_CHILD | nsIAboutModule::ALLOW_SCRIPT |
+-         nsIAboutModule::URI_IS_ERROR_PAGE | nsIAboutModule::ALLOW_SCRIPT |
 -         nsIAboutModule::HIDE_FROM_ABOUTABOUT},
 +//    {"restricted",
 +//     "chrome://global/content/aboutRestricted/aboutRestricted.html",
 +//     nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
-+//         nsIAboutModule::URI_CAN_LOAD_IN_CHILD | nsIAboutModule::ALLOW_SCRIPT |
++//         nsIAboutModule::URI_IS_ERROR_PAGE | nsIAboutModule::ALLOW_SCRIPT |
 +//         nsIAboutModule::HIDE_FROM_ABOUTABOUT},
      // about:serviceworkers always wants to load in the parent process because
      // the only place nsIServiceWorkerManager has any data is in the parent

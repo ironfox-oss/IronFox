@@ -1,10 +1,8 @@
 plugins {
+  id 'com.android.library'
   alias(libs.plugins.dependency.analysis)
-  alias(libs.plugins.python.envs.plugin)
   id 'maven-publish'
 }
-
-apply plugin: 'com.android.library'
 
 android {
   compileSdk {

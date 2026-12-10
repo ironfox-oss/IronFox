@@ -7,31 +7,24 @@ Prevents the browser from downloading the user's profile picture from Mozilla if
 
 Signed-off-by: celenity <celenity@celenity.dev>
 ---
-diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-index 876982af7924..969c8336ca32 100644
---- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-+++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/header/MozillaAccountMenuItem.kt
-@@ -176,9 +176,9 @@ private fun AvatarIcon(
-     if (accountState is AuthenticationProblem) {
-         WarningAvatarIcon()
-     } else {
--        val avatarUrl = account?.avatar?.url
-+        FallbackAvatarIcon()
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
+index 8e4d7330c51e..9418ee488e66 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/accounts/MozillaAccountMenuItemProvider.kt
+@@ -116,10 +116,10 @@ class MozillaAccountMenuItemProvider(
+             return
+         }
  
--        if (avatarUrl != null) {
-+/*        if (avatarUrl != null) {
-             Image(
-                 url = avatarUrl,
-                 modifier = Modifier.clip(CircleShape).size(AVATAR_SIZE),
-@@ -188,7 +188,7 @@ private fun AvatarIcon(
-             )
-         } else {
-             FallbackAvatarIcon()
--        }
-+        } */
+-        val avatarUrl = state.account?.avatar?.url ?: return
+-        val avatar = httpClient.bitmapForUrl(avatarUrl, avatarSize, avatarSize)?.toCircularBitmap() ?: return
++//        val avatarUrl = state.account?.avatar?.url ?: return
++//        val avatar = httpClient.bitmapForUrl(avatarUrl, avatarSize, avatarSize)?.toCircularBitmap() ?: return
+ 
+-        items.value = listOf(state.toMenuItem(icon = MenuItemIconBitmap(avatar)))
++        items.value = listOf(state.toMenuItem(icon = MenuItemIconRes(iconsR.drawable.mozac_ic_avatar_circle_24)))
      }
- }
  
+     private fun SyncState.toMenuItem(icon: MenuItemIcon = defaultIcon): MenuItem =
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/account/AccountPreferenceUpdater.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/account/AccountPreferenceUpdater.kt
 index 036068316c11..44a001b07adf 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/account/AccountPreferenceUpdater.kt

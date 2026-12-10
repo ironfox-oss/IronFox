@@ -822,76 +822,6 @@
     },
     {
       "schemaVersion": "1.12.0",
-      "slug": "ironfox-homepage-hide-frecent-top-sites",
-      "id": "ironfox-homepage-hide-frecent-top-sites",
-      "arguments": {},
-      "application": "org.mozilla.firefox",
-      "appName": "fenix",
-      "appId": "org.mozilla.firefox",
-      "channel": "release",
-      "userFacingName": "Pin Recently Visited Websites to Home",
-      "userFacingDescription": "Controls whether random recently visited websites should be automatically pinned to the browser homepage (Default: disabled)",
-      "isEnrollmentPaused": false,
-      "isRollout": false,
-      "bucketConfig": {
-        "count": 10000,
-        "start": 0,
-        "total": 10000,
-        "namespace": "fenix-homepage-hide-frecent-top-sites-release-1",
-        "randomizationUnit": "nimbus_id"
-      },
-      "featureIds": [
-        "homepage-hide-frecent-top-sites"
-      ],
-      "probeSets": [],
-      "outcomes": [],
-      "branches": [
-        {
-          "slug": "disabled",
-          "ratio": 100,
-          "features": [
-            {
-              "featureId": "homepage-hide-frecent-top-sites",
-              "enabled": true,
-              "value": {
-                "enabled": true
-              }
-            }
-          ]
-        },
-        {
-          "slug": "enabled",
-          "ratio": 0,
-          "features": [
-            {
-              "featureId": "homepage-hide-frecent-top-sites",
-              "enabled": true,
-              "value": {
-                "enabled": false
-              }
-            }
-          ]
-        }
-      ],
-      "targeting": "true",
-      "startDate": "2024-12-13",
-      "enrollmentEndDate": null,
-      "endDate": null,
-      "proposedDuration": 100,
-      "proposedEnrollment": 100,
-      "referenceBranch": "disabled",
-      "featureValidationOptOut": false,
-      "localizations": null,
-      "locales": null,
-      "publishedDate": "2024-12-13T20:55:47.460708Z",
-      "isFirefoxLabsOptIn": false,
-      "firefoxLabsTitle": null,
-      "firefoxLabsDescription": null,
-      "firefoxLabsGroup": null,
-      "requiresRestart": true
-    },
-    {
-      "schemaVersion": "1.12.0",
       "slug": "ironfox-homepage-weather-widget",
       "id": "ironfox-homepage-weather-widget",
       "arguments": {},
@@ -1689,7 +1619,7 @@
               "featureId": "pdf-viewer",
               "enabled": true,
               "value": {
-                "android-ui-tools": true
+                "enable-pdf-signatures": true
               }
             }
           ]
@@ -1702,7 +1632,7 @@
               "featureId": "pdf-viewer",
               "enabled": true,
               "value": {
-                "android-ui-tools": false
+                "enable-pdf-signatures": false
               }
             }
           ]

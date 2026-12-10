@@ -941,26 +941,6 @@ object IronFoxPreferences {
   ): Boolean = context.components.settings.ironfox.refererXOriginHostsMatch
 
   /**
-   * Set whether we should use the OLED theme
-   *
-   * @param context The application context
-   * @param isEnabled Whether we should use the OLED theme
-   */
-  fun setShouldUseOledTheme(context: Context, isEnabled: Boolean) {
-    val settings = context.components.settings
-    settings.shouldUseOledTheme = isEnabled
-  }
-
-  /**
-   * Check if we should use the OLED theme
-   *
-   * @param context The application context
-   */
-  fun shouldUseOledTheme(context: Context): Boolean {
-    return context.components.settings.shouldUseOledTheme
-  }
-
-  /**
    * Set whether we should set the preferred color scheme for websites to follow the browser/system
    *
    * @param context The application context

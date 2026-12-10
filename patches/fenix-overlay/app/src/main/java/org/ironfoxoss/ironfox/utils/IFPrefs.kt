@@ -179,6 +179,7 @@ object IFPrefs {
     // Disable Password Manager by default
     prefs.setDefaultBoolPref(R.string.pref_key_addresses_save_and_autofill_addresses, false)
     prefs.setDefaultBoolPref(R.string.pref_key_credit_cards_save_and_autofill_cards, false)
+    prefs.setDefaultBoolPref(R.string.pref_key_credit_cards_save_security_code, false)
     prefs.setDefaultBoolPref(R.string.pref_key_never_save_logins, true)
     prefs.setDefaultBoolPref(R.string.pref_key_save_logins, false)
 

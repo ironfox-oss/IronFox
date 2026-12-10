@@ -509,6 +509,49 @@ index 3c8140348..434012fb9 100644
 +        } */
      }
  }
+diff --git a/components/remote_settings/build.rs b/components/remote_settings/build.rs
+index faad658..1abc5cc 100644
+--- a/components/remote_settings/build.rs
++++ b/components/remote_settings/build.rs
+@@ -3,9 +3,9 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+ fn main() {
+-    glean_build::Builder::default()
++/*    glean_build::Builder::default()
+         .file("metrics.yaml")
+         .format("rust_sym")
+         .generate()
+-        .expect("Error generating Glean Rust bindings");
++        .expect("Error generating Glean Rust bindings"); */
+ }
+diff --git a/components/remote_settings/Cargo.toml b/components/remote_settings/Cargo.toml
+index 94e7b22..2674b0a 100644
+--- a/components/remote_settings/Cargo.toml
++++ b/components/remote_settings/Cargo.toml
+@@ -17,7 +17,7 @@ signatures = ["dep:canonical_json", "dep:rc_crypto"]
+ telemetry-submission = []
+ # Record metrics directly from Rust with the Glean SDK of the host application.
+ # (takes precedence on `telemetry-submission` if both enabled)
+-glean-sym = ["dep:glean-sym"]
++# glean-sym = ["dep:glean-sym"]
+ 
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+ 
+@@ -40,11 +40,11 @@ firefox-versioning = { path = "../support/firefox-versioning" }
+ sha2 = "^0.10"
+ canonical_json = { version = "0.5", optional = true }
+ rc_crypto = { path = "../support/rc_crypto", optional = true }
+-glean-sym = { version = "71", optional = true }
++# glean-sym = { version = "71", optional = true }
+ 
+ [build-dependencies]
+ uniffi = { version = "0.32", features = ["build"] }
+-glean-build = { git = "https://github.com/mozilla/glean", tag = "v71.0.0" }
++# glean-build = { git = "https://github.com/mozilla/glean", tag = "v71.0.0" }
+ 
+ [dev-dependencies]
+ expect-test = "1.4"
 diff --git a/components/support/error/Cargo.toml b/components/support/error/Cargo.toml
 index bd789f988..c40b6ee68 100644
 --- a/components/support/error/Cargo.toml
