@@ -15,4 +15,7 @@
     <string name="ironfox_onboarding_spoof_english">Falsifier la langue en en-US</string>
     <string name="ironfox_onboarding_spoof_english_caption">Améliorer votre confidentialité en masquant les paramètres de langue de votre appareil.</string>
     <string name="ironfox_onboarding_spoof_english_description">Demande les versions en anglais (en-US) des pages web pour rendre le navigateur moins unique et améliorer la protection contre l’empreinte numérique basée sur les préférences linguistiques.</string>
+    <string name="ironfox_onboarding_updater_title">Rester à jour</string>
+    <string name="ironfox_onboarding_updater_description">IronFox vérifie s’il y a de nouvelles versions et demande avant de les installer. Vous pouvez désactiver cela à tout moment dans les paramètres d’IronFox.</string>
+    <string name="ironfox_onboarding_updater_switch">Vérifier automatiquement les mises à jour</string>
 </resources>
