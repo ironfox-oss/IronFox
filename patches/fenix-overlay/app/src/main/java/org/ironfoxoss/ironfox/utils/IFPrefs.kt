@@ -8,7 +8,6 @@ import org.ironfoxoss.ironfox.utils.IFPrefUtils
 import org.ironfoxoss.ironfox.utils.IronFoxPreferences
 import org.mozilla.fenix.R
 import org.mozilla.fenix.settings.sitepermissions.AUTOPLAY_BLOCK_ALL
-import org.mozilla.fenix.termsofuse.TOU_TIME_IN_MILLIS
 
 /**
  * IronFox Fenix Preferences
@@ -332,9 +331,6 @@ object IFPrefs {
     prefs.setDefaultBoolPref(R.string.pref_key_enable_lna_feature_enabled, true)
     prefs.setDefaultBoolPref(R.string.pref_key_enable_lna_tracker_blocking_enabled, true)
 
-    // Enable PDF UI tools
-    prefs.setDefaultBoolPref(R.string.pref_key_enable_pdf_tools, true)
-
     // Enable Private Browsing Lock
     /// Allows users to require authentication to access tabs in Private Browsing
     if (isTV) {
@@ -359,7 +355,7 @@ object IFPrefs {
     }
 
     // Skip Mozilla's Privacy Notice and Terms of Use
-    val tosTime = TOU_TIME_IN_MILLIS + 1_000
+    val tosTime = 32503679999000
     prefs.setLongPref(R.string.pref_key_privacy_notice_banner_last_displayed_time, tosTime)
     prefs.setBoolPref(R.string.pref_key_terms_accepted, true)
     prefs.setLongPref(R.string.pref_key_terms_accepted_date, tosTime)

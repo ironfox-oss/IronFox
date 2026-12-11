@@ -12,7 +12,7 @@ readonly IRONFOX_GECKO_VERSION='162.0'
 readonly IRONFOX_VERSION="${IRONFOX_GECKO_VERSION}"
 
 # This value is used for ex. producing reproducable archives, and its value should be bumped upon new releases
-readonly IRONFOX_VERSION_DATE='2026.12.09'
+readonly IRONFOX_VERSION_DATE='2026.12.11'
 
 # Application Services
 # Version: v162.0
@@ -26,8 +26,8 @@ readonly IRONFOX_AS_VERSION='162.0'
 # https://github.com/mozilla-l10n/firefox-l10n
 # NOTE: This repo is updated several times a day...
 # so I think best approach here will be for us to just update it alongside new releases
-readonly IRONFOX_L10N_CENTRAL_COMMIT='ac949b42e9fd277d42467a7cc56ef366de853e32'
-readonly IRONFOX_L10N_CENTRAL_SHA512SUM='65cc7f26cd91f1b6098a0d277790aa1e6e45fe733a9fecc2642868ee074085b5e8d81daa42a2146a730125c395408f579fa5e63cfa2cc3410e977bd695f967e2'
+readonly IRONFOX_L10N_CENTRAL_COMMIT='8a0112275481897072e08b59457269ef6bf731cc'
+readonly IRONFOX_L10N_CENTRAL_SHA512SUM='7a4b961960d41573b21bc8d003e5fb07b93d5f666635fabc5ef22029fd81fc59f2c3c10ae507527775eb9e4aaab21f275f05ff91c5aa71f630f548bf2d7ffc8c'
 
 # Glean
 # Version: 71.2.0

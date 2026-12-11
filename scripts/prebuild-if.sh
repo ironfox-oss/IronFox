@@ -484,6 +484,9 @@ function prepare_as() {
   "${IRONFOX_RM}" -v "${IRONFOX_AS}/components/remote_settings/dumps/main/search-config-v3.json" || return 1
   "${IRONFOX_RM}" -v "${IRONFOX_AS}/components/remote_settings/dumps/main/search-config-v3.timestamp" || return 1
 
+  # Remove broken/unused context_id dependency
+  "${IRONFOX_SED}" -i 's|context_id|# context_id|g' "${IRONFOX_AS}/megazords/full/Cargo.toml" || return 1
+
   # Remove the Mozilla Ads Client library
   "${IRONFOX_SED}" -i 's|"components/ads-client|# "components/ads-client|g' "${IRONFOX_AS}/Cargo.toml" || return 1
   "${IRONFOX_SED}" -i 's|ads-client|# ads-client|g' "${IRONFOX_AS}/megazords/full/Cargo.toml" || return 1
@@ -623,11 +626,15 @@ function prepare_fenix() {
   "${IRONFOX_SED}" -i -e 's|R.drawable.nova_onboarding_marketing|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/view/MarketingDataOnboardingPage.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|R.drawable.nova_onboarding_sync|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/continuous/ContinuousOnboardingFeature.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|R.drawable.nova_onboarding_sync|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/continuous/ContinuousOnboardingScreen.kt" || return 1
+  "${IRONFOX_SED}" -i -e 's|R.drawable.nova_onboarding_sync_qr|R.drawable.ic_ironfox_artwork_temp|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingPage.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|R.drawable.nova_onboarding_sync|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingPage.kt" || return 1
+  "${IRONFOX_SED}" -i -e 's|R.drawable.ic_ironfox_artwork_temp|R.drawable.nova_onboarding_sync_qr|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/onboarding/view/OnboardingPage.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|R.drawable.review_prompt_negative_button|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/reviewprompt/ui/CustomReviewPrompt.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|R.drawable.review_prompt_positive_button|R.drawable.ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/reviewprompt/ui/CustomReviewPrompt.kt" || return 1
   "${IRONFOX_SED}" -i -e 's|image-res: nova_onboarding_marketing|image-res: ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/onboarding.fml.yaml" || return 1
+  "${IRONFOX_SED}" -i -e 's|image-res: nova_onboarding_sync_qr|image-res: ic_ironfox_artwork_temp|g' "${IRONFOX_FENIX}/app/onboarding.fml.yaml" || return 1
   "${IRONFOX_SED}" -i -e 's|image-res: nova_onboarding_sync|image-res: ic_ironfox_artwork|g' "${IRONFOX_FENIX}/app/onboarding.fml.yaml" || return 1
+  "${IRONFOX_SED}" -i -e 's|image-res: ic_ironfox_artwork_temp|image-res: nova_onboarding_sync_qr|g' "${IRONFOX_FENIX}/app/onboarding.fml.yaml" || return 1
 
   # Remove unused telemetry and marketing services/components
   "${IRONFOX_SED}" -i -e 's|import mozilla.appservices.syncmanager.SyncTelemetry|// import mozilla.appservices.syncmanager.SyncTelemetry|g' "${IRONFOX_FENIX}/app/src/main/java/org/mozilla/fenix/settings/account/AccountSettingsFragment.kt" || return 1

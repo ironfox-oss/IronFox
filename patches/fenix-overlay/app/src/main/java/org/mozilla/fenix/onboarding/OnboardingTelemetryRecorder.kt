@@ -13,6 +13,9 @@ class OnboardingTelemetryRecorder(
   fun onImpression(sequenceId: String, pageType: OnboardingPageUiData.Type, sequencePosition: String) {}
   fun onSetToDefaultClick(sequenceId: String, sequencePosition: String) {}
   fun onSyncSignInClick(sequenceId: String, sequencePosition: String) {}
+  fun onSyncPairingScanClick(sequenceId: String, sequencePosition: String) {}
+  fun onSyncPairingEmailClick(sequenceId: String, sequencePosition: String) {}
+  fun onSyncPairingSkipClick(sequenceId: String, sequencePosition: String) {}
   fun onNotificationCardImpression(sequenceId: String, sequencePosition: String) {}
   fun onNotificationPermissionClick(sequenceId: String, sequencePosition: String) {}
   fun onAddSearchWidgetClick(sequenceId: String, sequencePosition: String) {}

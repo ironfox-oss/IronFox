@@ -9,7 +9,6 @@ import org.ironfoxoss.ironfox.utils.IronFoxPreferences
 import org.mozilla.fenix.R
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
-import org.mozilla.fenix.utils.Settings
 
 // Helpers for controlling the visibility of Fenix UI settings
 
@@ -53,8 +52,6 @@ object FenixSettingsVisibilityManager {
     context: Context,
     prefFragment: PreferenceFragmentCompat
   ) {
-    val settings: Settings = context.components.settings
-
     displayPreference(context, R.string.pref_key_credit_cards_enable_security_code, prefFragment)
     displayPreference(context, R.string.pref_key_debug_force_weekly_privacy_report_notification, prefFragment)
     displayPreference(context, R.string.pref_key_enable_homepage_as_new_tab, prefFragment)
@@ -91,9 +88,7 @@ object FenixSettingsVisibilityManager {
     val menuScreenKey = context.getPreferenceKey(R.string.pref_key_enable_menu_customization_screen)
     val menuScreenPreference = prefFragment.findPreference<Preference>(menuScreenKey)
 
-    if (settings.isMenuCustomizationEnabled) {
-      menuScreenPreference?.isVisible = true
-    }
+    menuScreenPreference?.isVisible = true
   }
 
   /**

@@ -519,7 +519,7 @@ index f18cbc660d..c255ddf278 100644
          }
      }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
-index a1609d0ab643..4c87413a3b07 100644
+index a1609d0ab643..cdf8ccfb74bf 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/BackgroundServices.kt
 @@ -50,16 +50,16 @@ import mozilla.components.service.fxa.sync.GlobalSyncableStoreProvider
@@ -592,6 +592,18 @@ index a1609d0ab643..4c87413a3b07 100644
 + //       SyncAuth.signOut.record(NoExtras())
          settings.signedInFxaAccount = false
      }
+ 
+@@ -357,9 +357,9 @@ internal class TelemetryAccountObserver(
+         val entrypoint = settings.lastAuthFlowEntrypoint ?: return
+         settings.lastAuthFlowEntrypoint = null
+ 
+-        if (entrypoint == FenixFxAEntryPoint.OnboardingPairing.entryName) {
++/*        if (entrypoint == FenixFxAEntryPoint.OnboardingPairing.entryName) {
+             Onboarding.syncPairingCardSignedIn.record(Onboarding.SyncPairingCardSignedInExtra(authType = authType))
+-        }
++        } */
+     }
+ }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/gleandebugtools/GleanDebugToolsFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/debugsettings/gleandebugtools/GleanDebugToolsFragment.kt
 index 2ff41c7be5f3..c519a91e462c 100644
