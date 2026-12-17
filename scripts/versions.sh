@@ -188,10 +188,10 @@ readonly IRONFOX_JDK_17_SHA512SUM_OSX_ARM64='d84286e1711b6330d2d7e97230b99f4876b
 readonly IRONFOX_JDK_17_VERSION='17.0.21.1'
 
 # Node.js
-# Version: 26.14.0
+# Version: 26.15.0
 # https://nodejs.org/about/previous-releases
 # (Used by nvm)
-readonly IRONFOX_NODE_VERSION='26.14.0'
+readonly IRONFOX_NODE_VERSION='26.15.0'
 
 # npm
 # Version: 12.2.3
