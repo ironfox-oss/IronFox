@@ -2,17 +2,17 @@
 # Sources
 
 # Firefox
-# Version: 162.0 (RELEASE)
+# Version: 162.0.1 (RELEASE)
 # https://github.com/mozilla-firefox/firefox/tags
-readonly IRONFOX_GECKO_COMMIT='28eab01ab96ba4885f9f693a946bf027b7d15658'
-readonly IRONFOX_GECKO_SHA512SUM='9a558af000ac7f7dd9a3aa7851cd0421e0c5dcea90cb57592c18d20508549f00e4f6f4efac0e94dd5f96b193f4b29c152f9588e182abf366a0eb187c3201a473'
-readonly IRONFOX_GECKO_VERSION='162.0'
+readonly IRONFOX_GECKO_COMMIT='ce6adfe35a9021167733ceda961c17a59df8928b'
+IRONFOX_GECKO_SHA512SUM='788a84d28ff375c8d7a46f17ad9afa3a399e354e5c7167002293820a9dd7ffedeb563414d3137eefa5f8ba7d90f85f03edb4acac673aad6ae29673df1044e79d'
+readonly IRONFOX_GECKO_VERSION='162.0.1'
 
 # IronFox
 readonly IRONFOX_VERSION="${IRONFOX_GECKO_VERSION}"
 
 # This value is used for ex. producing reproducable archives, and its value should be bumped upon new releases
-readonly IRONFOX_VERSION_DATE='2026.12.11'
+readonly IRONFOX_VERSION_DATE='2026.12.17'
 
 # Application Services
 # Version: v162.0
@@ -26,8 +26,8 @@ readonly IRONFOX_AS_VERSION='162.0'
 # https://github.com/mozilla-l10n/firefox-l10n
 # NOTE: This repo is updated several times a day...
 # so I think best approach here will be for us to just update it alongside new releases
-readonly IRONFOX_L10N_CENTRAL_COMMIT='8a0112275481897072e08b59457269ef6bf731cc'
-readonly IRONFOX_L10N_CENTRAL_SHA512SUM='7a4b961960d41573b21bc8d003e5fb07b93d5f666635fabc5ef22029fd81fc59f2c3c10ae507527775eb9e4aaab21f275f05ff91c5aa71f630f548bf2d7ffc8c'
+readonly IRONFOX_L10N_CENTRAL_COMMIT='22a80951bad69dad94c22b58efdeb7129d81ea28'
+readonly IRONFOX_L10N_CENTRAL_SHA512SUM='37c705d5ebf82b70e2e089cc8005034be8c505ebec46cc78332d139073be6c301de18de34026a0141d8db41a47f2aa4893c89fff6c14cdcdc310e42871d61817'
 
 # Glean
 # Version: 71.2.0
