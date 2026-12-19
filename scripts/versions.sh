@@ -4,8 +4,9 @@
 # Firefox
 # Version: 162.0.1 (RELEASE)
 # https://github.com/mozilla-firefox/firefox/tags
-readonly IRONFOX_GECKO_COMMIT='ce6adfe35a9021167733ceda961c17a59df8928b'
-IRONFOX_GECKO_SHA512SUM='788a84d28ff375c8d7a46f17ad9afa3a399e354e5c7167002293820a9dd7ffedeb563414d3137eefa5f8ba7d90f85f03edb4acac673aad6ae29673df1044e79d'
+# https://hg-edge.mozilla.org/releases/mozilla-release/tags
+readonly IRONFOX_GECKO_COMMIT='fdd738b6e67272b321ff9d63b5fe032badd32d90'
+IRONFOX_GECKO_SHA512SUM='6b3e1a84fea919373964d631d7d09f69b36196721de34e712904f8ac613f1b80b74515bfcc0a12ddc27c0605136694c48bb49d0eddb3c954a4474b686a98f36f'
 readonly IRONFOX_GECKO_VERSION='162.0.1'
 
 # IronFox

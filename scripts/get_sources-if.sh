@@ -1298,7 +1298,13 @@ function get_firefox() {
   verify_env "${IRONFOX_GECKO_SHA512SUM}" 'IRONFOX_GECKO_SHA512SUM' || return 1
 
   echo_red_text "Downloading Firefox to path: '${IRONFOX_GECKO}'..."
-  download_and_extract "https://github.com/mozilla-firefox/firefox/archive/${IRONFOX_GECKO_COMMIT}.tar.gz" "${IRONFOX_GECKO}" "${IRONFOX_GECKO_SHA512SUM}" || return 1
+
+  ## GitHub is currently very aggressively rate limiting/blocking downloads for Firefox's source archive (for unclear reasons),
+  ## So we get the archive from Mercurial instead for now...
+  # download_and_extract "https://github.com/mozilla-firefox/firefox/archive/${IRONFOX_GECKO_COMMIT}.tar.gz" "${IRONFOX_GECKO}" "${IRONFOX_GECKO_SHA512SUM}" || return 1
+
+  download_and_extract "https://hg-edge.mozilla.org/releases/mozilla-release/archive/${IRONFOX_GECKO_COMMIT}.zip" "${IRONFOX_GECKO}" "${IRONFOX_GECKO_SHA512SUM}" || return 1
+
   if [[ "${IRONFOX_PERFORM_POST_DOWNLOAD}" == 1 ]]; then
     echo_green_text "SUCCESS: Set-up Firefox at path: '${IRONFOX_GECKO}'!"
   fi
